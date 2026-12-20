@@ -43,6 +43,14 @@ export const GEPEK = [
 ]
 // több szálas egységgel szerelhető gépek (AMS, CFS, IFS, ACE): ennyi tálca választható
 const TALCAK = { 'Bambu Lab A1 0.4 nozzle': 4, 'Bambu Lab A1 mini 0.4 nozzle': 4, 'Bambu Lab P1S 0.4 nozzle': 4, 'Bambu Lab X1 Carbon 0.4 nozzle': 4, 'Creality K2 Plus 0.4 nozzle': 4, 'Flashforge AD5X 0.4 nozzle': 4, 'Anycubic Kobra 3 0.4 nozzle': 4, 'Anycubic Kobra S1 0.4 nozzle': 4, 'Snapmaker U1 (0.4 nozzle)': 4 }
+// hálózati küldés: a gép gyári, nyílt felülete (null: zárt protokoll – mentés / megosztás, vagy kézzel választott OctoPrint/Moonraker)
+const KULDES = {
+  'Elegoo Neptune 4 0.4 nozzle': 'moonraker', 'Elegoo Neptune 4 Pro 0.4 nozzle': 'moonraker', 'Snapmaker U1 (0.4 nozzle)': 'moonraker',
+  'Sovol SV08 0.4 nozzle': 'moonraker', 'Qidi Q1 Pro 0.4 nozzle': 'moonraker', 'Qidi X-Plus 3 0.4 nozzle': 'moonraker',
+  'Voron 2.4 300 0.4 nozzle': 'moonraker', 'MyKlipper 0.4 nozzle': 'moonraker',
+  'Prusa MK4S 0.4 nozzle': 'prusalink', 'Prusa CORE One 0.4 nozzle': 'prusalink', 'Prusa MINI 0.4 nozzle': 'prusalink',
+  'MyMarlin 0.4 nozzle': 'octoprint',
+}
 // szerszámváltós gépek (minden szálnak saját fúvókája van): nincs öblítés színváltáskor
 const SZERSZAMVALTO = { 'Snapmaker U1 (0.4 nozzle)': true }
 const GYARTO_NEV = { BBL: 'Bambu Lab', Qidi: 'QIDI', Custom: 'Egyedi' }
@@ -90,7 +98,7 @@ for (const [mappa, gepNev, rovid] of GEPEK) {
   const csomag = { gep, folyamatok, szalak, sajat: [], alap: cc2.alap, forras: `OrcaSlicer ${mappa} profilok` }
   fs.writeFileSync(path.join(KI, id + '.json'), JSON.stringify(csomag))
   const fuvoka = parseFloat([].concat(gep.nozzle_diameter)[0]) || 0.4
-  index.push({ azon: id, gyarto: GYARTO_NEV[mappa] || mappa, nev: rovid, profil: gepNev, fuvoka, talcak: TALCAK[gepNev] || 1, szerszamvalto: !!SZERSZAMVALTO[gepNev], kimenet: 'gcode', meghajto: null, egyedi: mappa === 'Custom', asztal: [a?.szel ?? 0, a?.mely ?? 0, +[].concat(gep.printable_height)[0] || 0], beepitett: true, forras: 'OrcaSlicer' })
+  index.push({ azon: id, gyarto: GYARTO_NEV[mappa] || mappa, nev: rovid, profil: gepNev, fuvoka, talcak: TALCAK[gepNev] || 1, szerszamvalto: !!SZERSZAMVALTO[gepNev], kuldes: KULDES[gepNev] || null, kimenet: 'gcode', meghajto: null, egyedi: mappa === 'Custom', asztal: [a?.szel ?? 0, a?.mely ?? 0, +[].concat(gep.printable_height)[0] || 0], beepitett: true, forras: 'OrcaSlicer' })
   console.log(id.padEnd(40), 'folyamat', String(Object.keys(folyamatok).length).padStart(3), 'szál', String(Object.keys(szalak).length).padStart(3), (fs.statSync(path.join(KI, id + '.json')).size / 1024).toFixed(0) + ' KB', a && `${a.szel}×${a.mely}`)
 }
 fs.writeFileSync(path.join(KI, 'index.json'), JSON.stringify({ forras: 'OrcaSlicer resources/profiles (AGPL-3.0) + ElegooSlicer (CC2)', gepek: index }, null, 1))

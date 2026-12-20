@@ -181,6 +181,26 @@ public class MainActivity extends Activity {
     static final String TAVVEZERLO_ACTION = "hu.tamas.cc2tavvezerlo.action.NYOMTATAS";
     static final String TAVVEZERLO_EXTRA = "hu.tamas.cc2tavvezerlo.extra.";
 
+    private hu.forma.slicer3d.halozat.HalozatiKuldo.Beallitas halozatBeallitas(String json) {
+        hu.forma.slicer3d.halozat.HalozatiKuldo.Beallitas b = new hu.forma.slicer3d.halozat.HalozatiKuldo.Beallitas();
+        try {
+            org.json.JSONObject o = new org.json.JSONObject(json == null ? "{}" : json);
+            b.tipus = o.optString("tipus", "moonraker");
+            b.cim = o.optString("cim", "");
+            b.apiKulcs = o.optString("apiKulcs", "");
+            b.felhasznalo = o.optString("felhasznalo", "");
+            b.jelszo = o.optString("jelszo", "");
+            b.indit = o.optBoolean("indit", false);
+        } catch (Exception ignored) { }
+        return b;
+    }
+
+    private void halozatEsemeny(String json) {
+        runOnUiThread(() -> {
+            if (web != null) web.evaluateJavascript("window.halozatEsemeny&&window.halozatEsemeny(" + org.json.JSONObject.quote(json) + ")", null);
+        });
+    }
+
     /** Közvetlen küldés a CC2-re (tartalék út, ha a Távvezérlő nincs telepítve; első híváskor jön létre). */
     private hu.forma.slicer3d.cc2.Cc2Kuldo cc2;
     private synchronized hu.forma.slicer3d.cc2.Cc2Kuldo cc2() {
@@ -840,9 +860,54 @@ public class MainActivity extends Activity {
         /** Telepítve van-e a CC2-Távvezérlő az átadást fogadó (3.2+) változatban. */
         @JavascriptInterface
         public boolean cc2Tavvezerlo() {
+            // Univerzal Slicer: a CC2-re mindig közvetlenül küld (helyi hálózat: UDP-keresés, MQTT, HTTP-feltöltés),
+            // a CC2-Távvezérlőnek nem ad át
+            return false;
+        }
+
+        /** Kapcsolat-próba más gépekkel (Moonraker / OctoPrint / PrusaLink); eredmény: halozatEsemeny({tipus:'proba'}). */
+        @JavascriptInterface
+        public void halozatProba(String json) {
+            final hu.forma.slicer3d.halozat.HalozatiKuldo.Beallitas b = halozatBeallitas(json);
+            letoltoSzalak.execute(() -> {
+                hu.forma.slicer3d.halozat.HalozatiKuldo.Eredmeny e = hu.forma.slicer3d.halozat.HalozatiKuldo.proba(b);
+                halozatEsemeny("{\"tipus\":\"proba\",\"ok\":" + e.ok + ",\"uzenet\":" + org.json.JSONObject.quote(e.uzenet) + "}");
+            });
+        }
+
+        /** A startSave/appendSave-vel átadott G-kód küldése a kiválasztott (nem CC2) gépre a helyi hálózaton. */
+        @JavascriptInterface
+        public synchronized boolean finishHalozat(String name, String json) {
+            if (out == null) return false;
             try {
-                return !getPackageManager().queryIntentActivities(tavvezerloIntent(), 0).isEmpty();
+                out.close();
+                out = null;
+                File dir = new File(getCacheDir(), "halozat");
+                //noinspection ResultOfMethodCallIgnored
+                dir.mkdirs();
+                final File cel = new File(dir, "kuldendo.gcode");
+                //noinspection ResultOfMethodCallIgnored
+                cel.delete();
+                if (!pending.renameTo(cel)) throw new IOException("Átnevezés sikertelen");
+                pending = null;
+                final hu.forma.slicer3d.halozat.HalozatiKuldo.Beallitas b = halozatBeallitas(json);
+                final String nev = name == null || name.isEmpty() ? "nyomtatas.gcode" : name;
+                letoltoSzalak.execute(() -> {
+                    final long[] utolso = {0};
+                    hu.forma.slicer3d.halozat.HalozatiKuldo.Eredmeny e = hu.forma.slicer3d.halozat.HalozatiKuldo.kuld(b, cel, nev, (kesz, ossz) -> {
+                        long most = System.currentTimeMillis();
+                        if (most - utolso[0] < 200 && kesz < ossz) return;
+                        utolso[0] = most;
+                        halozatEsemeny("{\"tipus\":\"halad\",\"kesz\":" + kesz + ",\"ossz\":" + ossz + "}");
+                    });
+                    //noinspection ResultOfMethodCallIgnored
+                    cel.delete();
+                    halozatEsemeny("{\"tipus\":\"kesz\",\"ok\":" + e.ok + ",\"allapot\":" + org.json.JSONObject.quote(e.info == null ? "" : e.info)
+                            + ",\"uzenet\":" + org.json.JSONObject.quote(e.uzenet) + "}");
+                });
+                return true;
             } catch (Exception e) {
+                cleanup();
                 return false;
             }
         }

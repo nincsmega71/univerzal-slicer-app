@@ -1,3 +1,4 @@
+let vizsgaloCc2 = null
 // G-code vizsgáló – külön lap: kiolvas (kép, összefoglaló, rétegek, minden beállítás) és biztonságosan módosít
 import { elemez, modosit, utvonalak, kepCsere, PALETTA, szinNev, hex, csoport, CIMKEK, listaBont, SEBESSEG_LEHETOSEG, HUTES_LEHETOSEG, idoMp } from './gcode_elemzo.js'
 
@@ -291,8 +292,13 @@ async function kimenet(mod) {
     let ok
     if (mod === 'cc2') {
       const rekeszSzerint = /^(3D|Univerzal) Slicer/.test(A.e.generalo) || Object.keys(v.rekesz ?? {}).length > 0 || (v.retegValtas?.length ?? 0) > 0
-      if (F.cc2Tavvezerlo?.() && (F.finishTavvezerloOpcio || F.finishTavvezerlo)) { ok = F.finishTavvezerloOpcio ? F.finishTavvezerloOpcio(nev, true, rekeszSzerint) : F.finishTavvezerlo(nev, true); if (ok) uzen('Átadva a CC2-Távvezérlőnek – ott indítod a nyomtatást.', 5000) }
-      else { ok = F.finishShare(nev); uzen('A CC2-Távvezérlő 3.2 nincs telepítve – válaszd a megosztásban a nyomtató appját.', 6000) }
+      // közvetlen feltöltés a CC2-re a szeletelőben megadott IP-címmel (kapcsolódás nélkül, HTTP); indítás a nyomtatón
+      let cb = {}; try { cb = JSON.parse(F.cc2Beallitas?.() || '{}') } catch { }
+      if (!F.finishCc2 || !cb.ip) { F.finishShare(nev); uzen('Előbb add meg a CC2 IP-címét a szeletelőben (Küldés a CC2-re) – addig a megosztást nyitottam meg.', 7000); ok = true }
+      else {
+        ok = F.finishCc2(nev, JSON.stringify({ indit: false, ip: cb.ip, kod: cb.kod || '' }))
+        if (ok) { halad.className = 'megj'; halad.textContent = `Feltöltés a CC2-re (${cb.ip})…`; vizsgaloCc2 = halad; return }
+      }
     } else ok = mod === 'megoszt' ? F.finishShare(nev) : F.finishSave(nev, 'application/octet-stream')
     if (!ok) throw new Error('Nem sikerült.')
     halad.className = 'megj cc2Ok'; halad.textContent = `✅ ${nev}${van ? ' – a módosítások benne vannak' : ''}`
@@ -365,6 +371,13 @@ addEventListener('DOMContentLoaded', () => {
   $('#ment').addEventListener('click', () => kimenet('ment'))
   $('#megoszt').addEventListener('click', () => kimenet('megoszt'))
   $('#cc2Kuld').addEventListener('click', () => kimenet('cc2'))
+window.cc2Esemeny = (json) => {
+  let e; try { e = JSON.parse(json) } catch { return }
+  const el = vizsgaloCc2; if (!el) return
+  if (e.tipus === 'halad') el.textContent = `Feltöltés a CC2-re: ${Math.round(100 * e.kesz / (e.ossz || 1))}%`
+  else if (e.tipus === 'feltoltve') { el.className = 'megj cc2Ok'; el.textContent = `✅ Feltöltve a CC2-re: ${e.nev} – a nyomtató kijelzőjén indíthatod.`; vizsgaloCc2 = null }
+  else if (e.tipus === 'hiba') { el.className = 'megj cc2Hiba'; el.textContent = '❌ ' + e.uzenet; vizsgaloCc2 = null }
+}
   let kt; $('#kereso').addEventListener('input', () => { clearTimeout(kt); kt = setTimeout(beallitasok, 200) })
   addEventListener('resize', () => reteg())
   if (window.FormaAndroid?.slicerReady) window.FormaAndroid.slicerReady()

@@ -1,5 +1,6 @@
 // Univerzal Slicer – Nyomtató lap (Műhely → Fájl és beállítások → Nyomtató):
 // gép kiválasztása (beépített / letöltött / egyedi), tálcatípus, egyedi gép adatai, OrcaSlicer-profil letöltése.
+const KULDES_NEV = { moonraker: 'Klipper (Moonraker)', prusalink: 'PrusaLink', octoprint: 'OctoPrint' }
 import { tar, gepLista, listaUrit, aktivGep, gepCsomag, gepAsztal, talcaTipus, TALCA_TIPUSOK, gepCimke, CC2_AZON } from './gep.js'
 import { profilIndex, feloldott, peldany, illik, asztalMeret } from './profil.js'
 
@@ -39,7 +40,7 @@ async function valasztas() {
     ['Tálcák (szálak)', String(g.talcak || 1)],
     ['Nyomtatási beállítások', String(Object.keys(P.folyamatok).length)],
     ['Szálprofilok', String(Object.keys(P.szalak).length)],
-    ['Küldés', g.meghajto === 'elegoo_cc2' ? 'CC2-Távvezérlő / közvetlen' : 'mentés fájlba / megosztás'],
+    ['Küldés', g.meghajto === 'elegoo_cc2' ? 'Wi-Fi, közvetlenül (MQTT + HTTP)' : g.kuldes ? `Wi-Fi: ${KULDES_NEV[g.kuldes]} · mentés / megosztás` : 'mentés fájlba / megosztás'],
     ['Forrás', g.forras || ''],
   ]
   $('#gepAdat').innerHTML = adat.map(([k, v]) => `<dt>${k}</dt><dd>${v.replace(/</g, '&lt;')}</dd>`).join('')
@@ -137,7 +138,7 @@ async function gepLetolt() {
     let le = []
     try { const r = await fetch('sajatgepek/index.json', { cache: 'no-store' }); if (r.ok) le = (await r.json()).gepek || [] } catch { }
     le = le.filter(g => g.azon !== azon)
-    le.push({ azon, gyarto: gyartoNev === 'BBL' ? 'Bambu Lab' : gyartoNev, nev: gepNev.replace(/ \(?\d+(\.\d+)? ?nozzle\)?$/i, '').replace(/^(Bambu Lab|BBL|Qidi|QIDI|Creality|Elegoo|Prusa|Anycubic|Sovol|Flashforge|Voron) /, ''), profil: gepNev, fuvoka: parseFloat([].concat(gep.nozzle_diameter)[0]) || 0.4, talcak: 1, kimenet: 'gcode', meghajto: null, asztal: [a?.szel ?? 0, a?.mely ?? 0, parseFloat([].concat(gep.printable_height)[0]) || 0], forras: csomag.forras })
+    le.push({ azon, gyarto: gyartoNev === 'BBL' ? 'Bambu Lab' : gyartoNev, nev: gepNev.replace(/ \(?\d+(\.\d+)? ?nozzle\)?$/i, '').replace(/^(Bambu Lab|BBL|Qidi|QIDI|Creality|Elegoo|Prusa|Anycubic|Sovol|Flashforge|Voron) /, ''), profil: gepNev, fuvoka: parseFloat([].concat(gep.nozzle_diameter)[0]) || 0.4, talcak: 1, kuldes: String([].concat(gep.gcode_flavor)[0]) === 'klipper' ? 'moonraker' : null, kimenet: 'gcode', meghajto: null, asztal: [a?.szel ?? 0, a?.mely ?? 0, parseFloat([].concat(gep.printable_height)[0]) || 0], forras: csomag.forras })
     F.gepIndexMent(JSON.stringify({ gepek: le }))
     listaUrit()
     allapot(`Kész: ${gepNev} – ${Object.keys(folyamatok).length} nyomtatási beállítás.`)

@@ -1,3 +1,12 @@
+# Univerzal Slicer 1.2.0 – küldés a nyomtatóra a helyi hálózaton (2026-12-20)
+
+- **CC2:** a küldés mindig közvetlenül megy (UDP-keresés, MQTT a 1883-as porton, HTTP-feltöltés) – a CC2-Távvezérlőnek már nem ad át.
+- **Új: „Küldés a nyomtatóra”** a többi gépnél: Klipper/Moonraker (Snapmaker U1, Voron, SV08, Neptune 4, QIDI, egyedi Klipper), PrusaLink (MK4S, CORE One, MINI – API-kulcs vagy Digest felhasználó/jelszó), OctoPrint. Kapcsolat-próba, csak feltöltés, vagy feltöltés és indítás, haladásjelzővel. A beállítás gépenként megmarad. Nyers Sockettel megy, mint a CC2-feltöltő.
+- Zárt gyári felületű gépeknél (Bambu, Anycubic, Creality, Flashforge) Mentés / Megosztás; ha OctoPrint vagy Moonraker van rajtuk, kézzel kiválasztható.
+- G-kód vizsgáló: „Feltöltés a CC2-re” közvetlenül, a szeletelőben megadott IP-címre.
+- Javítva: a fejek kikapcsolása (M104 S0 Tn, Snapmaker U1) nem jelez többé „nem használt rekesz” hibát.
+- A hálózati küldő tesztje utánzott nyomtatókkal: `teszt/halozat/` (valódi Moonraker/PrusaLink/OctoPrint gépen még nem próbált).
+
 # Univerzal Slicer 1.1.0 – nyomtatóválasztó (2026-12-20)
 
 - **Új: Műhely → Fájl és beállítások → Nyomtató.** Gyártó és gép választása; 27 népszerű gép beépítve (Elegoo CC2 / Centauri Carbon / Neptune 4 (Pro), Bambu Lab A1 / A1 mini / P1S / X1 Carbon, Creality K1C / K1 Max / K2 Plus / Ender-3 V3 SE / KE, Prusa MK4S / CORE One / MINI, Anycubic Kobra 3 / S1, Sovol SV06 / SV08, **Snapmaker U1** (4 fejes szerszámváltó), QIDI Q1 Pro / X-Plus 3, Flashforge Adventurer 5M / AD5X, Voron 2.4), alul **Egyedi gép** (Klipper / Marlin) saját asztalmérettel, fúvókával, start és end G-kóddal.

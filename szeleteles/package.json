@@ -1,7 +1,7 @@
 {
   "name": "3d-slicer-szeleteles",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "A Univerzal Slicer app szeletelő képernyője (three-slicer motor, CC2-profilok)",
   "license": "AGPL-3.0-or-later",
   "type": "module",

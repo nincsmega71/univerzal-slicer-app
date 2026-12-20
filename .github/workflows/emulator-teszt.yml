@@ -66,8 +66,8 @@ jobs:
         run: |
           gradle --no-daemon assembleRelease
           mkdir -p build
-          cp app/build/outputs/apk/release/app-release.apk build/Univerzal_Slicer_1.1.0.apk
-          "$ANDROID_HOME"/build-tools/$(ls "$ANDROID_HOME"/build-tools | sort -V | tail -1)/apksigner verify --print-certs build/Univerzal_Slicer_1.1.0.apk | tee build/alairas.txt | head -3
+          cp app/build/outputs/apk/release/app-release.apk build/Univerzal_Slicer_1.2.0.apk
+          "$ANDROID_HOME"/build-tools/$(ls "$ANDROID_HOME"/build-tools | sort -V | tail -1)/apksigner verify --print-certs build/Univerzal_Slicer_1.2.0.apk | tee build/alairas.txt | head -3
           # az aláíró tanúsítvány SHA-256 ujjlenyomata (állandó kulcsnál minden kiadásban ugyanaz → frissítésként telepíthető)
           UJJ=$(grep -m1 "certificate SHA-256 digest" build/alairas.txt | awk '{print $NF}')
           echo "UJJLENYOMAT=${UJJ:0:16}…${UJJ: -8}" >> "$GITHUB_ENV"
@@ -81,7 +81,7 @@ jobs:
       - name: Teszt Android 14 emulátoron
         uses: reactivecircus/android-emulator-runner@v2
         env:
-          APK: build/Univerzal_Slicer_1.1.0.apk
+          APK: build/Univerzal_Slicer_1.2.0.apk
         with:
           api-level: 34
           target: default
@@ -110,9 +110,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete v1.1.0 --yes --cleanup-tag 2>/dev/null || true
-          gh release create v1.1.0 build/Univerzal_Slicer_1.1.0.apk \
-            --title "Univerzal Slicer 1.1.0" \
+          gh release delete v1.2.0 --yes --cleanup-tag 2>/dev/null || true
+          gh release create v1.2.0 build/Univerzal_Slicer_1.2.0.apk \
+            --title "Univerzal Slicer 1.2.0" \
             --notes "Szeletelő a CC2-höz, 4 CANVAS-rekesszel küldéssel a nyomtatóra és G-code vizsgálóval (three-slicer motor, ElegooSlicer 1.5.3.5 profilok). Részletek: VALTOZASOK.md és motorproba/EREDMENY.md. Aláírás: ${ALAIRAS} (SHA-256: ${UJJLENYOMAT})." \
             --target "$GITHUB_SHA"
 

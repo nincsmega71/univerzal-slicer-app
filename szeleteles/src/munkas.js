@@ -92,7 +92,7 @@ self.onmessage = async (ev) => {
     const figy = [...(r.warnings ?? [])]
     if (terkep) {
       const jo = new Set(terkep.map(rk => rk - 1)), rossz = new Set()
-      for (const m of gcode.matchAll(/^(?:T(\d)\s*$|M(?:6211|104|109) [^\n]*? T(\d)\b)/gm)) { const t = +(m[1] ?? m[2]); if (!jo.has(t)) rossz.add(t) }
+      for (const m of gcode.matchAll(/^(?:T(\d)\s*$|M(?:6211|104|109) [^\n]*? T(\d)\b)/gm)) { if (/^M10[49] S0\b/.test(m[0])) continue; const t = +(m[1] ?? m[2]); if (!jo.has(t)) rossz.add(t) }  // a fej kikapcsolása (M104 S0 Tn, pl. Snapmaker U1) nem hiba
       if (rossz.size) figy.push(`FIGYELEM: nem használt rekesz a G-code-ban: ${[...rossz].map(t => 'T' + t).join(', ')} – ne nyomtasd ki, jelezd hibaként!`)
     }
     const v = await veglegesit(gcode, { beall, stats: r.stats, stl: new Uint8Array(d.stl), modellTeglalap: d.meta?.modellTeglalap, szin: d.meta?.szin, verzio: d.meta?.verzio, festes: d.meta?.festes, szinek: d.meta?.szinek, configBeall: d.meta?.configBeall, terkep, torony: d.meta?.torony })

@@ -3,7 +3,7 @@ import { modellOsszeallit, elrendez, festesAtir, asztalBeallit } from './modell.
 import { aktivGep, gepCsomag, gepAsztal, talcaTipus, TALCA_TIPUSOK, isCC2, gepCimke, CC2_AZON } from './gep.js'
 import { idoSzoveg } from './utofeldolgozas.js'
 
-const VERZIO = '1.1.0'
+const VERZIO = '1.2.0'
 const $ = s => document.querySelector(s)
 const allapot = { fajlok: [], modell: null, profilok: null, gcode: null, eredmeny: null, retegIndex: null, munkas: null }
 
@@ -139,6 +139,7 @@ async function profilokBetolt() {
   A = gepAsztal(allapot.profilok.gep); asztalBeallit(A)
   $('#gepNev').textContent = gepCimke(allapot.gep)
   $('#cc2Gomb').hidden = !isCC2(allapot.gep)
+  $('#halGomb').hidden = isCC2(allapot.gep)
   document.querySelectorAll('.rekesz').forEach(el => { el.hidden = +el.dataset.r > talcak() })
   $('#canvasCim').textContent = isCC2(allapot.gep) ? 'CANVAS rekeszek' : talcak() > 1 ? 'Szálak (tálcák)' : 'Szál'
   const tt = $('#talcaTipus'); tt.innerHTML = ''
@@ -340,7 +341,7 @@ window.receiveFiles = async (b64) => {
   } catch (e) { $('#modellNev').textContent = 'Nincs modell'; uzen(e.message || String(e), 6000) }
 }
 window.fileCancelled = () => {}
-window.handleBack = () => { if (!$('#cc2Lap').hidden) { cc2Bezar(); return true } return false }
+window.handleBack = () => { if (!$('#cc2Lap').hidden) { cc2Bezar(); return true } if (!$('#halLap').hidden) { if (!hal.fut) halBezar(); return true } return false }
 
 function modellBeallit(fajlok) {
   const m = modellOsszeallit(fajlok)
@@ -746,6 +747,77 @@ function retegRajz() {
   $('#retegSzam').textContent = `${n}. réteg${z ? ' · Z ' + z.replace('.', ',') + ' mm' : ''}`
 }
 
+// ------------------------------------------------------------------ küldés más gépekre (helyi hálózat)
+const hal = { fut: false }
+const HAL_MEGJ = {
+  moonraker: 'Klipper-gép (pl. Snapmaker U1, Voron, SV08, Neptune 4, QIDI): a nyomtató IP-címe elég. Port nélkül előbb a 80-ast (Mainsail/Fluidd), majd a 7125-öst próbálja. API-kulcs csak akkor kell, ha a gépen be van kapcsolva.',
+  prusalink: 'Prusa: a kijelzőn Beállítások → Hálózat → PrusaLink alatt látod az IP-címet és a jelszót (felhasználó: maker), vagy add meg az API-kulcsot. A fájl a pendrive-ra kerül.',
+  octoprint: 'OctoPrint: IP-cím (port, ha nem 80), és az API-kulcs (OctoPrint → Beállítások → Application Keys vagy API).',
+}
+function halKulcs() { return 'kuldes@' + (allapot.gep?.azon || '') }
+function halBeall() {
+  return { tipus: $('#halTipus').value, cim: $('#halCim1').value.trim(), apiKulcs: $('#halKulcs').value.trim(), felhasznalo: $('#halFelh').value.trim(), jelszo: $('#halJelszo').value }
+}
+function halMezok() {
+  const t = $('#halTipus').value
+  $('#halMegj').textContent = HAL_MEGJ[t] || ''
+  $('#halFelhSor').hidden = t !== 'prusalink'
+  $('#halKulcs').placeholder = t === 'octoprint' ? 'kötelező' : t === 'prusalink' ? 'vagy felhasználó + jelszó' : 'ha a nyomtató kér'
+  halGombok()
+}
+function halGombok() {
+  const nincs = !$('#halCim1').value.trim() || !window.FormaAndroid?.finishHalozat
+  $('#halFeltolt').disabled = $('#halIndit').disabled = hal.fut || nincs
+  $('#halProba').disabled = hal.fut || nincs
+}
+function halAllapot(szoveg, tipus = '') { const el = $('#halAllapot'); el.textContent = szoveg; el.className = 'megj nyujt' + (tipus ? ' cc2' + tipus : '') }
+function halNyit() {
+  if (!allapot.gcode) return
+  const g = allapot.gep || {}
+  $('#halCim').textContent = 'Küldés: ' + gepCimke(g)
+  const b = tarol.get(halKulcs(), null) || {}
+  $('#halTipus').value = b.tipus || g.kuldes || 'moonraker'
+  $('#halCim1').value = b.cim || ''; $('#halKulcs').value = b.apiKulcs || ''; $('#halFelh').value = b.felhasznalo || ''; $('#halJelszo').value = b.jelszo || ''
+  $('#halHalad').hidden = true; $('#halEredmeny').hidden = true
+  if (!g.kuldes) halAllapot('Ennek a gépnek a gyári hálózati felülete zárt (pl. Bambu, Anycubic, Creality, Flashforge): használd a Mentést / Megosztást. Ha OctoPrintet vagy Moonrakert telepítettél rá, válaszd ki fent.', 'Figy')
+  else if (!window.FormaAndroid?.finishHalozat) halAllapot('A küldés csak az Android appban működik.', 'Hiba')
+  else halAllapot('A telefon és a nyomtató legyen ugyanazon a Wi-Fi-hálózaton.')
+  halMezok()
+  $('#halLap').hidden = false
+}
+function halBezar() { $('#halLap').hidden = true }
+function halMent() { tarol.set(halKulcs(), halBeall()) }
+function halProba() {
+  const F = window.FormaAndroid; if (!F?.halozatProba) return
+  halMent(); hal.fut = true; halGombok(); halAllapot('Kapcsolódás…')
+  F.halozatProba(JSON.stringify(halBeall()))
+}
+async function halKuld(indit) {
+  const F = window.FormaAndroid; if (!F?.finishHalozat || !allapot.gcode) return
+  halMent(); hal.fut = true; halGombok()
+  $('#halHalad').hidden = false; $('#halEredmeny').hidden = true; $('#halSav').style.width = '0%'; $('#halHaladSzoveg').textContent = 'Előkészítés…'
+  const ok = await atad(F, p => { $('#halHaladSzoveg').textContent = `Előkészítés… ${Math.round(p * 100)}%` })
+  if (!ok || !F.finishHalozat(fajlNev(), JSON.stringify({ ...halBeall(), indit }))) {
+    hal.fut = false; halGombok(); $('#halHaladSzoveg').textContent = 'Az előkészítés nem sikerült.'; return
+  }
+  $('#halHaladSzoveg').textContent = 'Feltöltés…'
+}
+window.halozatEsemeny = (json) => {
+  let e; try { e = JSON.parse(json) } catch { return }
+  if (e.tipus === 'proba') { hal.fut = false; halGombok(); halAllapot((e.ok ? '✅ ' : '❌ ') + e.uzenet, e.ok ? 'Ok' : 'Hiba') }
+  else if (e.tipus === 'halad') {
+    const p = e.ossz ? 100 * e.kesz / e.ossz : 0
+    $('#halSav').style.width = p.toFixed(1) + '%'
+    $('#halHaladSzoveg').textContent = `Feltöltés: ${p.toFixed(0)}% (${(e.kesz / 1048576).toFixed(1)} / ${(e.ossz / 1048576).toFixed(1)} MB)`
+  } else if (e.tipus === 'kesz') {
+    hal.fut = false; halGombok()
+    if (e.ok) { $('#halSav').style.width = '100%'; $('#halHaladSzoveg').textContent = '' }
+    const el = $('#halEredmeny'); el.hidden = false; el.className = 'megj cc2' + (e.ok ? (e.allapot === 'elindult' || e.allapot === 'feltoltve' ? 'Ok' : 'Figy') : 'Hiba')
+    el.textContent = (e.ok ? '✅ ' : '❌ ') + e.uzenet
+    if (e.ok) uzen(e.uzenet, 5000)
+  }
+}
+
 // ------------------------------------------------------------------ mentés / megosztás
 function b64(u8) { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s) }
 /** A kész G-code átadása az Android-oldalnak darabokban (startSave/appendSave). */
@@ -792,7 +864,7 @@ function cc2Nyit() {
     $('#cc2Feltolt').disabled = false; $('#cc2Indit').disabled = false; $('#cc2Indit').textContent = 'Feltöltés és nyomtatás'
     return
   }
-  $('#cc2Mod').textContent = F?.cc2Beallitas ? 'A CC2-Távvezérlő nincs telepítve – közvetlen kapcsolat (csak amíg ez a lap nyitva van).' : ''
+  $('#cc2Mod').textContent = F?.cc2Beallitas ? 'Közvetlen kapcsolat a helyi hálózaton (csak amíg ez a lap nyitva van).' : ''
   if (!F?.cc2Beallitas) { cc2Allapot('A közvetlen küldés csak az Android appban működik.', 'hiba'); return }
   let b = {}; try { b = JSON.parse(F.cc2Beallitas()) } catch { }
   $('#cc2Ip').value = b.ip || ''; $('#cc2Kod').value = b.kod || ''; $('#cc2Sn').value = b.sn || ''
@@ -955,6 +1027,14 @@ addEventListener('DOMContentLoaded', async () => {
   $('#ment').addEventListener('click', () => kiad(false))
   $('#megoszt').addEventListener('click', () => kiad(true))
   $('#cc2Gomb').addEventListener('click', cc2Nyit)
+  $('#halGomb').addEventListener('click', halNyit)
+  $('#halBezar').addEventListener('click', () => { if (!hal.fut) halBezar() })
+  $('#halLap').addEventListener('click', e => { if (e.target.id === 'halLap' && !hal.fut) halBezar() })
+  $('#halTipus').addEventListener('change', halMezok)
+  $('#halCim1').addEventListener('input', halGombok)
+  $('#halProba').addEventListener('click', halProba)
+  $('#halFeltolt').addEventListener('click', () => halKuld(false))
+  $('#halIndit').addEventListener('click', () => halKuld(true))
   elhelyezesEsemenyek()
   $('#vizsgaloba').addEventListener('click', async () => {
     const F = window.FormaAndroid

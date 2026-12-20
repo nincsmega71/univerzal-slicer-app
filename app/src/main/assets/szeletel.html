@@ -105,6 +105,7 @@
   <div class="sor"><input type="range" id="retegCsuszka" min="1" max="1" value="1" aria-label="Réteg"><small id="retegSzam"></small></div>
   <div class="jelmagy"><i style="--c:#6fdc6f"></i>Támasz <i style="--c:#4f8cff"></i>Perem <i style="--c:#ff9f80"></i>Vasalás</div>
   <button id="cc2Gomb" class="fo">Küldés a CC2-re</button>
+  <button id="halGomb" class="fo" hidden>Küldés a nyomtatóra</button>
   <div class="sor gombok">
    <button id="ment" class="masodik">Mentés (.gcode)</button>
    <button id="megoszt" class="masodik">Megosztás…</button>
@@ -140,6 +141,31 @@
    </div>
    <div id="cc2Halad" hidden><div class="savkeret"><div id="cc2Sav"></div></div><small id="cc2HaladSzoveg"></small></div>
    <div id="cc2Eredmeny" class="megj" hidden></div>
+  </section>
+ </div>
+ <!-- Küldés más gépekre a helyi hálózaton (Moonraker / PrusaLink / OctoPrint) -->
+ <div id="halLap" class="lapHatter" hidden>
+  <section class="lap kartya" role="dialog" aria-labelledby="halCim">
+   <div class="sor"><b id="halCim" class="nyujt">Küldés a nyomtatóra</b><button id="halBezar" class="masodik kerek" aria-label="Bezárás">✕</button></div>
+   <label>Kapcsolat módja <select id="halTipus">
+    <option value="moonraker">Klipper (Moonraker – Mainsail / Fluidd)</option>
+    <option value="prusalink">PrusaLink (Prusa MK4S, CORE One, MINI)</option>
+    <option value="octoprint">OctoPrint</option>
+   </select></label>
+   <small id="halMegj" class="megj"></small>
+   <label>Nyomtató címe <input id="halCim1" inputmode="url" placeholder="pl. 192.168.8.160 vagy 192.168.8.160:7125" autocomplete="off"></label>
+   <label id="halKulcsSor">API-kulcs <input id="halKulcs" type="password" autocomplete="off"></label>
+   <div id="halFelhSor" class="racs">
+    <label>Felhasználó <input id="halFelh" autocomplete="off" placeholder="maker"></label>
+    <label>Jelszó <input id="halJelszo" type="password" autocomplete="off"></label>
+   </div>
+   <div class="sor"><small id="halAllapot" class="megj nyujt">A telefon és a nyomtató legyen ugyanazon a Wi-Fi-hálózaton.</small><button id="halProba" class="masodik kicsiGomb">Próba</button></div>
+   <div class="sor gombok">
+    <button id="halFeltolt" class="masodik">Csak feltöltés</button>
+    <button id="halIndit" class="fo kicsi">Feltöltés és nyomtatás</button>
+   </div>
+   <div id="halHalad" hidden><div class="savkeret"><div id="halSav"></div></div><small id="halHaladSzoveg"></small></div>
+   <div id="halEredmeny" class="megj" hidden></div>
   </section>
  </div>
 </main>
