@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0d151e">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'none'">
+<title>Univerzal Slicer – G-code vizsgáló</title>
+<link rel="stylesheet" href="szeletel/szeletel.css">
+</head>
+<body>
+<header>
+ <button id="vissza" class="ikon" aria-label="Vissza">‹</button>
+ <h1>G-code vizsgáló <span id="fejAl">Centauri Carbon 2</span></h1>
+</header>
+<main>
+ <!-- 1. Fájl és összefoglaló -->
+ <section class="kartya">
+  <div class="sor"><b id="fajlNev" class="nyujt">Nincs megnyitott G-code</b><button id="nyit" class="masodik kicsiGomb">Megnyitás</button></div>
+  <input type="file" id="fajlInput" accept=".gcode,.gco,.g,text/plain,application/octet-stream" hidden>
+  <div id="ures" class="megj">Nyiss meg egy .gcode fájlt (ElegooSlicer, OrcaSlicer vagy a Univerzal Slicer kimenete): itt látod a képét, az összes beállítását és a rétegeit, és biztonságosan módosíthatod a színeket, a rekeszeket, a hőfokokat, a hűtést és a sebességet.</div>
+  <div id="osszegzes" hidden>
+   <div class="vizsKep"><img id="kep" alt="A nyomat előnézeti képe"><small id="kepFelirat"></small></div>
+   <dl id="adatok" class="adatRacs"></dl>
+  </div>
+ </section>
+
+ <div id="tartalom" hidden>
+  <!-- 2. Rétegek -->
+  <section class="kartya">
+   <div class="canvasFej"><b>Rétegek</b><small id="retegSzam"></small></div>
+   <canvas id="reteg" class="retegVaszon" aria-label="Rétegelőnézet felülről"></canvas>
+   <input type="range" id="retegCsuszka" min="1" max="1" value="1" aria-label="Réteg">
+  </section>
+
+  <!-- 3. Szálak és színek -->
+  <section class="kartya">
+   <div class="canvasFej"><b>Szálak és színek</b><small>legördülőből választható</small></div>
+   <div id="szalLista" class="vizsLista"></div>
+  </section>
+
+  <!-- 4. Nyomtatás -->
+  <section class="kartya">
+   <b>Nyomtatás</b>
+   <div class="racs vizsRacs">
+    <label>Asztal hőfok <select id="asztal"></select></label>
+    <label>Hűtés (alkatrész-ventilátor) <select id="hutes"></select></label>
+    <label>Sebesség <select id="sebesseg"></select></label>
+   </div>
+   <small class="megj">Itt csak lassítani lehet (pl. kényes anyaghoz vagy apró részletekhez) – a nyomtatási részre hat, az indító és a záró blokkra nem. Gyorsítani a nyomtató saját sebességmódjával lehet (a Távvezérlőben), mert a G-code már a szál legnagyobb térfogatáramára van szabva.</small>
+  </section>
+
+  <!-- 5. Színváltás rétegnél -->
+  <section class="kartya">
+   <div class="canvasFej"><b>Színváltás rétegnél</b><small>kísérleti – első próbán figyeld a gép mellett</small></div>
+   <small class="megj">Csak üres (a fájlban sehol nem használt) rekesz választható, mert egy rekeszben egy orsó van.</small>
+   <div class="racs vizsRacs">
+    <label>Réteg <select id="uvReteg"></select></label>
+    <label>Új rekesz <select id="uvRekesz"></select></label>
+    <label>Szín <select id="uvSzin"></select></label>
+   </div>
+   <button id="uvHozzaad" class="masodik">Színváltás hozzáadása</button>
+   <div id="uvLista" class="vizsLista"></div>
+  </section>
+
+  <!-- 6. Változások + mentés -->
+  <section class="kartya" id="mentesKartya">
+   <div class="canvasFej"><b>Változások</b><button id="visszaallit" class="masodik kicsiGomb">Visszaállítás</button></div>
+   <ul id="valtLista" class="valtLista"></ul>
+   <div id="vizsHalad" class="megj" hidden></div>
+   <button id="cc2Kuld" class="fo">Küldés a CC2-re</button>
+   <div class="sor gombok">
+    <button id="ment" class="masodik">Mentés (.gcode)</button>
+    <button id="megoszt" class="masodik">Megosztás…</button>
+   </div>
+  </section>
+
+  <!-- 7. Beállítások -->
+  <section class="kartya">
+   <div class="canvasFej"><b>Összes beállítás</b><small id="beallDb"></small></div>
+   <input id="kereso" type="search" placeholder="Keresés (pl. hőfok, wall, támasz)" autocomplete="off">
+   <div id="beallitasok"></div>
+  </section>
+ </div>
+</main>
+<div id="uzenet" role="status" aria-live="polite"></div>
+<script type="module" src="szeletel/vizsgalo.js"></script>
+</body>
+</html>

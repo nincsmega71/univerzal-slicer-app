@@ -1,0 +1,21 @@
+{
+  "name": "3d-slicer-szeleteles",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A Univerzal Slicer app szeletelő képernyője (three-slicer motor, CC2-profilok)",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node teszt/egyseg.mjs"
+  },
+  "dependencies": {
+    "clipper-lib": "^6.4.2",
+    "fflate": "0.8.2",
+    "three-slicer": "0.5.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.2",
+    "linkedom": "^0.18.15"
+  }
+}

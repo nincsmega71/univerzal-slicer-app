@@ -1,0 +1,25 @@
+{
+	"enable_support": "1",
+	"from": "User",
+	"infill_wall_overlap": "100%",
+	"inherits": "0.20mm Standard @Elegoo CC2 0.4 nozzle",
+	"initial_layer_speed": "30",
+	"ironing_pattern": "concentric",
+	"ironing_type": "top",
+	"layer_height": "0.08",
+	"name": "0.20mm Standard @Elegoo CC2 0.4 nozzle - Másolat",
+	"only_one_wall_first_layer": "1",
+	"precise_outer_wall": "1",
+	"print_extruder_id": [
+		"1"
+	],
+	"print_extruder_variant": [
+		"Direct Drive Standard"
+	],
+	"print_settings_id": "0.20mm Standard @Elegoo CC2 0.4 nozzle - Másolat",
+	"seam_position": "random",
+	"sparse_infill_density": "100%",
+	"sparse_infill_pattern": "alignedrectilinear",
+	"top_surface_pattern": "concentric",
+	"version": "1.5.3.8"
+}

@@ -1,0 +1,125 @@
+name: Build és emulátoros teszt
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "szeleteles/**"
+      - "teszt/**"
+      - "*.gradle"
+      - ".github/workflows/emulator-teszt.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-teszt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Szeletelő képernyő összeállítása (esbuild)
+        run: |
+          cd szeleteles
+          npm ci --no-fund --no-audit
+          npm run build
+          npm test
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Aláírókulcs
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/kulcs.jks"
+            echo "KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "ALAIRAS=állandó kulcs (repó-titok)" >> "$GITHUB_ENV"
+          else
+            PW=$(openssl rand -hex 16)
+            keytool -genkeypair -keystore "$RUNNER_TEMP/kulcs.jks" -storetype PKCS12 -alias slicer3d \
+              -keyalg RSA -keysize 3072 -validity 12000 -storepass "$PW" -keypass "$PW" \
+              -dname "CN=Univerzal Slicer, OU=Ideiglenes build"
+            echo "::add-mask::$PW"
+            echo "KEYSTORE_PASSWORD=$PW" >> "$GITHUB_ENV"
+            echo "ALAIRAS=IDEIGLENES kulcs – frissítéshez az előző verziót törölni kell" >> "$GITHUB_ENV"
+          fi
+          echo "KEYSTORE_FILE=$RUNNER_TEMP/kulcs.jks" >> "$GITHUB_ENV"
+          echo "KEY_ALIAS=slicer3d" >> "$GITHUB_ENV"
+
+      - name: Build (release APK)
+        run: |
+          gradle --no-daemon assembleRelease
+          mkdir -p build
+          cp app/build/outputs/apk/release/app-release.apk build/Univerzal_Slicer_1.0.0.apk
+          "$ANDROID_HOME"/build-tools/$(ls "$ANDROID_HOME"/build-tools | sort -V | tail -1)/apksigner verify --print-certs build/Univerzal_Slicer_1.0.0.apk | tee build/alairas.txt | head -3
+          # az aláíró tanúsítvány SHA-256 ujjlenyomata (állandó kulcsnál minden kiadásban ugyanaz → frissítésként telepíthető)
+          UJJ=$(grep -m1 "certificate SHA-256 digest" build/alairas.txt | awk '{print $NF}')
+          echo "UJJLENYOMAT=${UJJ:0:16}…${UJJ: -8}" >> "$GITHUB_ENV"
+
+      - name: KVM engedélyezése
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Teszt Android 14 emulátoron
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          APK: build/Univerzal_Slicer_1.0.0.apk
+        with:
+          api-level: 34
+          target: default
+          arch: x86_64
+          ram-size: 4096M
+          disk-size: 4G
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          disable-animations: true
+          script: bash teszt/futtatas.sh
+
+      - name: Eredmények a teszt-eredmeny ágra
+        if: always()
+        run: |
+          mkdir -p eredmeny
+          echo "Commit: ${GITHUB_SHA::7}  Futás: ${GITHUB_RUN_ID}  Aláírás: ${ALAIRAS:-?}  Tanúsítvány SHA-256: ${UJJLENYOMAT:-?}" > eredmeny/INFO.txt
+          cd eredmeny
+          git init -q -b teszt-eredmeny
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "Teszt eredmény ${GITHUB_SHA::7} (${GITHUB_RUN_ID})"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" teszt-eredmeny
+
+      - name: Kiadás (Releases)
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete v1.0.0 --yes --cleanup-tag 2>/dev/null || true
+          gh release create v1.0.0 build/Univerzal_Slicer_1.0.0.apk \
+            --title "Univerzal Slicer 1.0.0" \
+            --notes "Szeletelő a CC2-höz, 4 CANVAS-rekesszel küldéssel a nyomtatóra és G-code vizsgálóval (three-slicer motor, ElegooSlicer 1.5.3.5 profilok). Részletek: VALTOZASOK.md és motorproba/EREDMENY.md. Aláírás: ${ALAIRAS} (SHA-256: ${UJJLENYOMAT})." \
+            --target "$GITHUB_SHA"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: teszt-eredmeny
+          path: |
+            eredmeny/
+            build/*.apk

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Az eredeti ikon kocka-motívuma, adaptív ikon előtérnek méretezve (108 × 108, biztonsági zóna 66) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:pivotX="48" android:pivotY="48.5" android:scaleX="0.82" android:scaleY="0.82"
+        android:translateX="6" android:translateY="5.5">
+        <path android:fillColor="#7AF3D7" android:fillType="evenOdd"
+            android:pathData="M48,13L80,31L48,49L16,31ZM48,25L37,31L48,37L59,31Z" />
+        <path android:fillColor="#34CFB6" android:fillType="evenOdd"
+            android:pathData="M16,36L45.5,53V84L16,67ZM26,53V61L35,66V58Z" />
+        <path android:fillColor="#15A994" android:fillType="evenOdd"
+            android:pathData="M51,53L80,36V67L51,84ZM61,58V66L70,61V53Z" />
+    </group>
+</vector>
