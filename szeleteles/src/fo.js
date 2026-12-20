@@ -283,7 +283,8 @@ function szalListak(rekeszek, s1) {
   const fm = []
   for (let i = 0; i < n; i++) for (let j = 0; j < n; j++)
     fm.push(i === j ? '0' : projektbol ? String(pm[(ps[i] - 1) * m + ps[j] - 1]) : String(oblitesBecsles(szinek[i], szinek[j])))
-  ki.flush_volumes_matrix = n > 1 ? fm : ['0']
+  // szerszámváltós gép (pl. Snapmaker U1): minden szálnak saját feje van, nincs mit kiöblíteni
+  ki.flush_volumes_matrix = n > 1 ? (allapot.gep?.szerszamvalto ? fm.map(() => '0') : fm) : ['0']
   return ki
 }
 
