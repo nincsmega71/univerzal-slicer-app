@@ -72,6 +72,10 @@ public class MainActivity extends Activity {
     /** A betöltendő oldal; a szeletelő Activity felülírja. */
     protected String startPage() { return "index.html"; }
     private String startUrl() { return BASE + startPage(); }
+    private File sajatGepMappa() { File d = new File(getFilesDir(), "gepek"); d.mkdirs(); return d; }
+    /** Csak az OrcaSlicer profiljai tölthetők le (Nyomtató lap). */
+    private static final String ORCA_PROFILOK = "https://raw.githubusercontent.com/SoftFever/OrcaSlicer/main/resources/profiles/";
+    private final ExecutorService letoltoSzalak = Executors.newFixedThreadPool(8);
     private static final long LIMIT = 100L * 1024 * 1024;   // 100 MiB
     private static final int MAX_FILES = 40;
     private static final int MAX_SOURCES = 120;
@@ -254,6 +258,14 @@ public class MainActivity extends Activity {
         if (!"https".equals(url.getScheme()) || !HOST.equals(url.getHost())) return error();
         String path = url.getPath();
         if (path == null || path.contains("..") || path.endsWith("portable.html")) return error();
+        // letöltött profilok (Nyomtató lap): /letoltes/<i>.json (ideiglenes), /sajatgepek/<név>.json (tartós)
+        if (path.matches("/letoltes/[0-9]+\\.json") || path.matches("/sajatgepek/[a-zA-Z0-9_.-]+\\.json")) {
+            try {
+                File f = path.startsWith("/letoltes/") ? new File(new File(getCacheDir(), "letoltes"), path.substring(10)) : new File(sajatGepMappa(), path.substring(12));
+                if (!f.isFile()) return new WebResourceResponse("application/json", "utf-8", 404, "Not Found", Collections.singletonMap("Cache-Control", "no-store"), new ByteArrayInputStream(new byte[0]));
+                return new WebResourceResponse("application/json", "utf-8", 200, "OK", Collections.singletonMap("Cache-Control", "no-store"), new FileInputStream(f));
+            } catch (Exception e) { return error(); }
+        }
         try {
             Source src = sources.get(path);
             if (src != null) {
@@ -663,6 +675,64 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void closeSlicer() { runOnUiThread(MainActivity.this::finish); }
+
+        /** A Nyomtató lap megnyitása (Műhely → Fájl és beállítások → Nyomtató). */
+        @JavascriptInterface
+        public void openNyomtato() { runOnUiThread(() -> startActivity(new Intent(MainActivity.this, NyomtatoActivity.class))); }
+
+        /**
+         * OrcaSlicer-profilok letöltése a háttérben (csak a raw.githubusercontent.com/SoftFever/OrcaSlicer profilmappájából).
+         * Az i. URL tartalma a /letoltes/<i>.json címen olvasható; a végén: window.letoltesKesz(sikeres, "[hibás indexek]").
+         */
+        @JavascriptInterface
+        public void letoltes(String urlekJson) {
+            new Thread(() -> {
+                int ok = 0; JSONArray hibak = new JSONArray();
+                try {
+                    JSONArray urlek = new JSONArray(urlekJson);
+                    File dir = new File(getCacheDir(), "letoltes");
+                    if (dir.isDirectory()) { File[] r = dir.listFiles(); if (r != null) for (File f : r) f.delete(); }
+                    dir.mkdirs();
+                    List<java.util.concurrent.Future<Boolean>> fut = new ArrayList<>();
+                    for (int i = 0; i < urlek.length(); i++) {
+                        final String u = urlek.getString(i); final File cel = new File(dir, i + ".json");
+                        fut.add(letoltoSzalak.submit(() -> {
+                            if (!u.startsWith(ORCA_PROFILOK) || u.contains("..")) return false;
+                            java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(u).openConnection();
+                            c.setConnectTimeout(15000); c.setReadTimeout(30000);
+                            try {
+                                if (c.getResponseCode() != 200) return false;
+                                try (InputStream in = c.getInputStream(); OutputStream o = new FileOutputStream(cel)) {
+                                    byte[] b = new byte[16384]; int n; long ossz = 0;
+                                    while ((n = in.read(b)) > 0) { ossz += n; if (ossz > 8L * 1024 * 1024) return false; o.write(b, 0, n); }
+                                }
+                                return true;
+                            } finally { c.disconnect(); }
+                        }));
+                    }
+                    for (int i = 0; i < fut.size(); i++) { boolean j = false; try { j = fut.get(i).get(); } catch (Exception e) { } if (j) ok++; else hibak.put(i); }
+                } catch (Exception e) { hibak.put(-1); }
+                final String js = "window.letoltesKesz&&window.letoltesKesz(" + ok + "," + JSONObject.quote(hibak.toString()) + ")";
+                runOnUiThread(() -> { if (web != null) web.evaluateJavascript(js, null); });
+            }).start();
+        }
+
+        /** Letöltött gépcsomag mentése (files/gepek/<azon>.json). */
+        @JavascriptInterface
+        public boolean gepMent(String azon, String json) {
+            if (azon == null || !azon.matches("[a-zA-Z0-9_.-]+") || azon.equals("index")) return false;
+            try (OutputStream o = new FileOutputStream(new File(sajatGepMappa(), azon + ".json"))) { o.write(json.getBytes("UTF-8")); return true; } catch (Exception e) { return false; }
+        }
+        /** A letöltött gépek listája (files/gepek/index.json). */
+        @JavascriptInterface
+        public boolean gepIndexMent(String json) {
+            try (OutputStream o = new FileOutputStream(new File(sajatGepMappa(), "index.json"))) { o.write(json.getBytes("UTF-8")); return true; } catch (Exception e) { return false; }
+        }
+        @JavascriptInterface
+        public boolean gepTorol(String azon) {
+            if (azon == null || !azon.matches("[a-zA-Z0-9_.-]+") || azon.equals("index")) return false;
+            return new File(sajatGepMappa(), azon + ".json").delete();
+        }
 
         /**
          * A G-code vizsgáló megnyitása. Ha a startSave/appendSave-vel van átadott G-code (a szeletelő eredménye),

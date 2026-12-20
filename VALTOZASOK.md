@@ -1,3 +1,13 @@
+# Univerzal Slicer 1.1.0 – nyomtatóválasztó (2026-12-20)
+
+- **Új: Műhely → Fájl és beállítások → Nyomtató.** Gyártó és gép választása; 26 népszerű gép beépítve (Elegoo CC2 / Centauri Carbon / Neptune 4 (Pro), Bambu Lab A1 / A1 mini / P1S / X1 Carbon, Creality K1C / K1 Max / K2 Plus / Ender-3 V3 SE / KE, Prusa MK4S / CORE One / MINI, Anycubic Kobra 3 / S1, Sovol SV06 / SV08, QIDI Q1 Pro / X-Plus 3, Flashforge Adventurer 5M / AD5X, Voron 2.4), alul **Egyedi gép** (Klipper / Marlin) saját asztalmérettel, fúvókával, start és end G-kóddal.
+- **Tálcatípus** minden gépnél választható (a szeletelőben is); az első réteg és a tálca hőfoka a szál profilja szerint ehhez igazodik.
+- **Más gépek letöltése:** bármelyik OrcaSlicer gépprofil letölthető (gép + illő nyomtatási beállítások); a letöltött gép törölhető.
+- A szeletelő a választott gép profiljával dolgozik: asztalméret és -eltolás, tálcák száma (1–4), start/end és rétegváltó G-kód, gépenként külön megjegyzett szál- és folyamatbeállítások. A CC2 kimenete bájtra azonos az 1.0.0-éval.
+- Más gépeken a szerszámváltások száma is megjelenik; a G-kód minden gépen `;LAYER:n` rétegjelölőt kap (előnézet, vizsgáló).
+- **Használati útmutató:** Műhely → Használat és formátumok, a gyors segítség előtt, fejezetenként nyitható.
+- A nézegető fejlécében is „Univerzal Slicer” látszik.
+
 # Univerzal Slicer 1.0.0 – új app a 3D Slicer 3.12.9 alapján (2026-12-20)
 
 - A 3D Slicer 3.12.9 (repó: nincsmega71/elegoo-slicer-app-hu) változatlan funkciókkal, új néven: **Univerzal Slicer**.

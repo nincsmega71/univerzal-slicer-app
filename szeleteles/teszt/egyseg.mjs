@@ -250,6 +250,33 @@ teszt('Falanyag (többszínű): zárt falhurkok anyaga ×w/(w−h(1−π/4)), ki
   assert.equal(sorok[3], 'G1 X10 Y0 E0.33192')
   assert.equal(sorok[9], 'G1 X9 Y1 E0.23840', 'kitöltés nem változik')
 })
+const PR = await import('../src/profil.js')
+teszt('Profilok: öröklődés-feloldás, feltétel, asztalméret', () => {
+  const idx = PR.profilIndex([
+    { name: 'alap', type: 'machine', nozzle_diameter: ['0.4'], printable_area: ['0x0', '220x0', '220x220', '0x220'], printer_notes: 'x' },
+    { name: 'kozep', inherits: 'alap', printer_notes: 'PRINTER_MODEL_MK4S HF_NOZZLE', instantiation: 'false' },
+    { name: 'gep', inherits: 'kozep', printable_area: ['0x-4', '250x-4', '250x210', '0x210'], instantiation: 'true' },
+  ])
+  const g = PR.feloldott(idx, 'gep')
+  assert.equal(g.nozzle_diameter[0], '0.4'); assert.equal(g.printer_notes, 'PRINTER_MODEL_MK4S HF_NOZZLE'); assert.ok(!('inherits' in g))
+  assert.ok(PR.illik({ compatible_printers_condition: 'printer_notes=~/.*MK4S.*/ and nozzle_diameter[0]==0.4 and printer_notes=~/.*HF_NOZZLE.*/' }, g))
+  assert.ok(!PR.illik({ compatible_printers_condition: 'printer_notes=~/.*MK4S.*/ and nozzle_diameter[0]==0.6' }, g))
+  assert.ok(!PR.illik({ compatible_printers_condition: 'printer_notes!~/.*HF_NOZZLE.*/' }, g))
+  assert.ok(PR.illik({ compatible_printers: ['gep'] }, g)); assert.ok(!PR.illik({ compatible_printers: ['más'] }, g))
+  assert.deepEqual(PR.asztalMeret(g.printable_area), { x0: 0, y0: -4, x1: 250, y1: 210, szel: 250, mely: 214 })
+  assert.throws(() => PR.feloldott(PR.profilIndex([{ name: 'a', inherits: 'b' }, { name: 'b', inherits: 'a' }]), 'a'))
+})
+teszt('Beépített gépcsomagok: index és csomagok épek (CC2 + OrcaSlicer gépek)', () => {
+  const ix = JSON.parse(fs.readFileSync(new URL('../gepek/index.json', import.meta.url)))
+  assert.ok(ix.gepek.length >= 25)
+  assert.equal(ix.gepek[0].azon, 'elegoo_centauri_carbon_2_0_4_nozzle')
+  for (const g of ix.gepek.slice(1)) {
+    const P = JSON.parse(fs.readFileSync(new URL(`../gepek/${g.azon}.json`, import.meta.url)))
+    assert.ok(P.gep.machine_start_gcode !== undefined, g.azon)
+    assert.ok(Object.keys(P.folyamatok).length > 0 && Object.keys(P.szalak).length > 0, g.azon)
+    assert.ok(PR.asztalMeret(P.gep.printable_area)?.szel > 100, g.azon)
+  }
+})
 const vizsgalo = await import('./egyseg_vizsgalo.mjs')
 await vizsgalo.futtat(teszt)
 const extra = await import('./egyseg_gcode.mjs').catch(e => (e.code === 'ERR_MODULE_NOT_FOUND' ? null : Promise.reject(e)))

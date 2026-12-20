@@ -1,8 +1,9 @@
 // Univerzal Slicer – szeletelő képernyő (főszál)
-import { modellOsszeallit, elrendez, festesAtir } from './modell.js'
+import { modellOsszeallit, elrendez, festesAtir, asztalBeallit } from './modell.js'
+import { aktivGep, gepCsomag, gepAsztal, talcaTipus, TALCA_TIPUSOK, isCC2, gepCimke, CC2_AZON } from './gep.js'
 import { idoSzoveg } from './utofeldolgozas.js'
 
-const VERZIO = '1.0.0'
+const VERZIO = '1.1.0'
 const $ = s => document.querySelector(s)
 const allapot = { fajlok: [], modell: null, profilok: null, gcode: null, eredmeny: null, retegIndex: null, munkas: null }
 
@@ -17,12 +18,19 @@ const tarol = {
 }
 const elso = v => Array.isArray(v) ? v[0] : v
 const REKESZ = [1, 2, 3, 4]
+// a kiválasztott nyomtató (Műhely → Nyomtató): asztal, tálcák száma, CC2-e
+let A = { x0: 0, y0: 0, szel: 256, mely: 256, mag: 256 }
+const talcak = () => allapot.gep?.talcak || 4
+const rk = r => Math.min(Math.max(1, r || 1), talcak())
+const aktivRekeszek = () => REKESZ.filter(r => r <= talcak())
+const gepAzon = () => allapot.gep?.azon || CC2_AZON
+const kozepX = () => A.x0 + A.szel / 2, kozepY = () => A.y0 + A.mely / 2
 
 // ------------------------------------------------------------------ profilok
 // ------------------------------------------------------------------ más gyártók filamentjei (SpoolmanDB, mint a CC2-Távvezérlőben)
 // Érték a rekesz-listában: "DB:<gyártó>:<termékindex>". A szeletelési profil a típushoz illő Elegoo CC2 profil,
 // a gyártó hőfoktartományára igazított fúvókahővel; a gyártó, a típus és a név a G-code-ba is ennek megfelelően kerül.
-const ELEGOO_GY = 'Elegoo (CC2 profilok)'
+const ELEGOO_GY = 'Elegoo (CC2 profilok)'  // belső érték: „a gép saját profiljai”
 let filamentDb = []
 async function filamentDbBetolt() {
   try { const r = await fetch('szeletel/filamentek.json'); filamentDb = (await r.json()).gyartok || [] } catch (e) { filamentDb = [] }
@@ -36,7 +44,10 @@ function alapProfilNev(anyag) {
     [/^TPU|^TPE/, 'Elegoo TPU 95A @ECC2'], [/^PA612/, 'Elegoo PA612-CF @ECC2'], [/^PAHT/, 'Elegoo PAHT-CF @ECC2'], [/^PA/, 'Elegoo PA6-CF @ECC2'],
   ]
   for (const [re, nev] of sz) if (re.test(a) && P[nev]) return nev
-  return 'Elegoo PLA @ECC2'
+  // más gép: a csomag azonos típusú szála (elsőként a „Generic”, majd a gyártóé)
+  const tip = gepTipus(anyag), nevek = Object.keys(P)
+  const azonos = nevek.filter(n => String([].concat(P[n].filament_type ?? '')[0]).toUpperCase() === tip)
+  return azonos.find(n => /generic/i.test(n)) || azonos[0] || alapSzal()
 }
 const GEP_TIPUS = ['PLA', 'PETG', 'ABS', 'ASA', 'TPU', 'PA', 'PC', 'PVA', 'HIPS', 'PCTG', 'PLA-CF', 'PETG-CF']
 function gepTipus(anyag) {
@@ -67,7 +78,7 @@ function dbProfil(kulcs) {
 /** A gyártóválasztó és a terméklista egy rekeszhez. */
 function gyartoLista(r) {
   const sel = $('#gy' + r); sel.innerHTML = ''
-  const o0 = document.createElement('option'); o0.value = ELEGOO_GY; o0.textContent = 'Elegoo'; sel.appendChild(o0)
+  const o0 = document.createElement('option'); o0.value = ELEGOO_GY; o0.textContent = isCC2(allapot.gep) ? 'Elegoo' : `${allapot.gep?.gyarto ?? ''} – gépprofilok`; sel.appendChild(o0)
   const g = document.createElement('optgroup'); g.label = 'Más gyártók (SpoolmanDB)'
   for (const [gy] of filamentDb) { const o = document.createElement('option'); o.value = gy; o.textContent = gy; g.appendChild(o) }
   if (filamentDb.length) sel.appendChild(g)
@@ -83,7 +94,7 @@ function termekLista(r, gy) {
   if (gy === ELEGOO_GY) {
     const P = allapot.profilok, sajat = P.sajat || [], szalak = Object.keys(P.szalak)
     csoport('Saját', szalak.filter(n => sajat.includes(n)).map(n => [n, n.replace(' @ECC2', '')]))
-    csoport('Elegoo (CC2)', szalak.filter(n => !sajat.includes(n)).sort().map(n => [n, n.replace(' @ECC2', '')]))
+    csoport(isCC2(allapot.gep) ? 'Elegoo (CC2)' : gepCimke(allapot.gep), szalak.filter(n => !sajat.includes(n)).sort().map(n => [n, n.replace(' @ECC2', '').replace(' @System', '')]))
   } else {
     const g = filamentDb.find(x => x[0] === gy)
     const tipusok = new Map()
@@ -108,9 +119,32 @@ function szalBeallit(r, ertek) {
   return $('#szal' + r).value === ertek
 }
 
+/** A gép alapértelmezett szála / nyomtatási beállítása (gépprofil default_*), különben egy PLA / „0.20mm Standard”. */
+function alapSzal() {
+  const P = allapot.profilok, nevek = Object.keys(P.szalak)
+  const d = [].concat(P.gep.default_filament_profile ?? [])[0]
+  if (P.szalak['Elegoo PLA @ECC2']) return 'Elegoo PLA @ECC2'
+  if (d && P.szalak[d]) return d
+  return nevek.find(n => /\bPLA\b/.test(n) && !/CF|Silk|Matte|Wood|Glow|Marble/i.test(n)) || nevek[0]
+}
+function alapFolyamat() {
+  const P = allapot.profilok, nevek = Object.keys(P.folyamatok)
+  const d = [].concat(P.gep.default_print_profile ?? [])[0]
+  if (d && P.folyamatok[d]) return d
+  return nevek.find(n => /0\.20mm Standard/.test(n)) || nevek.find(n => /0\.20mm/.test(n)) || nevek[0]
+}
 async function profilokBetolt() {
-  const r = await fetch('szeletel/cc2_profilok.json')
-  allapot.profilok = await r.json()
+  allapot.gep = await aktivGep()
+  allapot.profilok = await gepCsomag(allapot.gep)
+  A = gepAsztal(allapot.profilok.gep); asztalBeallit(A)
+  $('#gepNev').textContent = gepCimke(allapot.gep)
+  $('#cc2Gomb').hidden = !isCC2(allapot.gep)
+  document.querySelectorAll('.rekesz').forEach(el => { el.hidden = +el.dataset.r > talcak() })
+  $('#canvasCim').textContent = isCC2(allapot.gep) ? 'CANVAS rekeszek' : talcak() > 1 ? 'Szálak (tálcák)' : 'Szál'
+  const tt = $('#talcaTipus'); tt.innerHTML = ''
+  for (const [v, t] of TALCA_TIPUSOK) { const o = document.createElement('option'); o.value = v; o.textContent = t; tt.appendChild(o) }
+  tt.value = talcaTipus(allapot.profilok.gep)
+  tt.addEventListener('change', () => tarol.set('talcaTipus', tt.value))
   await filamentDbBetolt()
   const P = allapot.profilok
   const folySel = $('#folyamat')
@@ -125,20 +159,21 @@ async function profilokBetolt() {
   }
   const foly = Object.keys(P.folyamatok).sort()
   csoport('Saját', foly.filter(n => sajat.includes(n)), folySel)
-  csoport('Elegoo (CC2 0.4)', foly.filter(n => !sajat.includes(n)), folySel)
+  csoport(gepCimke(allapot.gep), foly.filter(n => !sajat.includes(n)), folySel)
   szalSelek.forEach((sel, i) => {
     const r = i + 1
     gyartoLista(r)
-    const mentett = tarol.get('szal' + r, i === 0 ? tarol.get('szal', 'Elegoo PLA @ECC2') : 'Elegoo PLA @ECC2')
-    if (!szalBeallit(r, mentett)) szalBeallit(r, 'Elegoo PLA @ECC2')
+    const mentett = isCC2(allapot.gep) ? tarol.get('szal' + r, i === 0 ? tarol.get('szal', 'Elegoo PLA @ECC2') : 'Elegoo PLA @ECC2') : tarol.get(`szal${r}@${gepAzon()}`, alapSzal())
+    if (!szalBeallit(r, mentett)) szalBeallit(r, alapSzal())
     $('#gy' + r).addEventListener('change', () => { termekLista(r, $('#gy' + r).value); szinLista(r); sel.dispatchEvent(new Event('change')) })
-    sel.addEventListener('change', () => { szinLista(r); tarol.set('szal' + r, sel.value) })
+    sel.addEventListener('change', () => { szinLista(r); tarol.set(isCC2(allapot.gep) ? 'szal' + r : `szal${r}@${gepAzon()}`, sel.value) })
     $('#szn' + r).addEventListener('change', () => {
       const h = $('#szn' + r).value; if (!h) return
       $('#szin' + r).value = h; $('#szin' + r).dispatchEvent(new Event('input')); $('#szin' + r).dispatchEvent(new Event('change'))
     })
   })
-  folySel.value = tarol.get('folyamat', '0.20mm Standard @Elegoo CC2 0.4 nozzle')
+  folySel.value = isCC2(allapot.gep) ? tarol.get('folyamat', '0.20mm Standard @Elegoo CC2 0.4 nozzle') : tarol.get('folyamat@' + gepAzon(), alapFolyamat())
+  if (!folySel.value) folySel.value = alapFolyamat()
   if (!folySel.value) folySel.selectedIndex = 0
   folyamatAlapok()
   for (const id of ['tamasz', 'perem', 'torony']) { const v = tarol.get(id, null); if (v !== null) $('#' + id).value = v }
@@ -163,13 +198,13 @@ function hasznaltRekeszek() {
   if (!m) return [1]
   // festett 3MF: a festésben szereplő projekt-szálak azonos számú rekeszbe mennek; az alkatrész saját szála csak akkor
   // kell, ha marad festetlen felülete
-  return [...new Set([...m.reszek.filter(r => r.alap !== false).map(r => r.szal), ...(m.festSzalak ?? []).map(sz => szalRekesz(m, sz))])].sort((a, b) => rang(a) - rang(b))
+  return [...new Set([...m.reszek.filter(r => r.alap !== false).map(r => rk(r.szal)), ...(m.festSzalak ?? []).map(sz => szalRekesz(m, sz))])].sort((a, b) => rang(a) - rang(b))
   // festett 3MF: a motor a projekt szálsorrendjében kapja a rekeszeket (a rétegenkénti váltási sorrend így az
   // ElegooSlicerével egyezik – a rekesz-sorrend szerint mérve 12-vel több váltás lett a „dog”-on)
   function rang(r) { if (m.szalTerkep) for (let p = 1; p <= 4; p++) if (szalRekesz(m, p) === r) return p; return r + 10 }
 }
 /** Festett 3MF: a projekt n. szála melyik CANVAS-rekeszből nyomtat (alapból színegyezés szerint). */
-const szalRekesz = (m, sz) => (m?.szalTerkep?.[Math.min(4, sz)]) || Math.min(4, sz)
+const szalRekesz = (m, sz) => rk((m?.szalTerkep?.[Math.min(4, sz)]) || Math.min(4, sz))
 const hexRgb = c => { const n = parseInt(String(c).slice(1, 7), 16); return [n >> 16, (n >> 8) & 255, n & 255] }
 /** A projekt színeit a rekeszek beállított színeihez rendeli: a legközelebbi színpárok előre, minden rekesz egyszer. */
 function szalTerkepAuto(m) {
@@ -180,7 +215,7 @@ function szalTerkepAuto(m) {
   for (const sz of hasznalt) {
     if (!proj[sz - 1]) continue
     const a = hexRgb(proj[sz - 1])
-    for (const r of REKESZ) { const b = hexRgb(rekeszSzin(r)); parok.push([Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), sz, r]) }
+    for (const r of aktivRekeszek()) { const b = hexRgb(rekeszSzin(r)); parok.push([Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), sz, r]) }
   }
   parok.sort((x, y) => x[0] - y[0] || (x[1] === x[2] ? -1 : 0))
   const kesz = new Set(), foglalt = new Set()
@@ -277,7 +312,11 @@ function beallitasok() {
   if (rv) { b.layer_height = rv; if (+rv < +elso(b.min_layer_height ?? 0.08)) b.min_layer_height = rv }
   // varrat: véletlen helyen (nem egy függőleges vonalban gyűlik a varratdudor)
   b.seam_position = 'random'
-  b.curr_bed_type = 'Textured PEI Plate'
+  b.curr_bed_type = $('#talcaTipus').value || 'Textured PEI Plate'
+  // rétegjelölő: az utófeldolgozás, a rétegelőnézet és a vizsgáló a „;LAYER:n” sorokra épít; az Elegoo-profilok
+  // maguk írják, a többi gép profiljába a rétegváltó G-kód elejére tesszük
+  const lc = String(elso(b.layer_change_gcode) ?? '')
+  if (!/;LAYER:\{?layer_num/.test(lc)) b.layer_change_gcode = ';LAYER:{layer_num+1}\n' + lc
   b.enable_prime_tower = '0'
   if (window.AUTOTESZT && window.__beall) Object.assign(b, window.__beall)  // csak gépi teszthez
   const teljes = REKESZ.slice(0, Math.max(...hasznalt))
@@ -311,7 +350,7 @@ function modellBeallit(fajlok) {
   $('#modellInfo').textContent = `${(x1 - x0).toFixed(1)} × ${(y1 - y0).toFixed(1)} × ${m.zMax.toFixed(1)} mm · ${m.haromszog.toLocaleString('hu-HU')} háromszög`
   // STL-nél az előző rekesz-kiosztás megmarad, ha ugyanazok a fájlok jönnek
   m.csakStl = fajlok.every(f => /\.stl$/i.test(f.nev))
-  if (m.csakStl) { const k = tarol.get('kiosztas', {}); m.reszek.forEach(r => { if (k[r.nev] >= 1 && k[r.nev] <= 4) r.szal = k[r.nev] }); festesFrissit() }
+  if (m.csakStl) { const k = tarol.get('kiosztas', {}); m.reszek.forEach(r => { if (k[r.nev] >= 1 && k[r.nev] <= 4) r.szal = rk(k[r.nev]) }); festesFrissit() }
   if (m.projektBeall) {
     const pc = m.projektBeall.filament_colour
     m.projSzinek = (Array.isArray(pc) ? pc : pc ? String(pc).split(';') : []).map(c => String(c).slice(0, 7))
@@ -321,13 +360,16 @@ function modellBeallit(fajlok) {
     festesFrissit()
     projektAtvetel(m.projektBeall)
   }
+  // a gép kevesebb tálcát kezel: a fölösleges szálak az utolsó tálcára kerülnek
+  if (talcak() < 4 && m.reszek.some(r => r.szal > talcak())) { m.reszek.forEach(r => { r.szal = rk(r.szal) }); festesFrissit() }
+  if (talcak() === 1 && (hasznaltRekeszek().length > 1 || m.festSzalak?.length > 1)) uzen('A választott nyomtató egy szálas: a modell minden része egy színnel készül.', 7000)
   if (m.tobbExtruder) uzen('A projekt 4-nél több szálat használ; az 5. és további szálak a 4. rekeszre kerültek.', 7000)
   reszListaRajz()
   // elhelyezés: a betöltéskori állapot az alap, ehhez képest forgatunk és mozgatunk
   allapot.alapStl = m.stl
   allapot.helyzet = { rx: 0, ry: 0, rz: 0, x: (m.teglalap[0] + m.teglalap[2]) / 2, y: (m.teglalap[1] + m.teglalap[3]) / 2 }
   elhelyezesInit()
-  if (!m.asztalon) uzen('Figyelem: a modell kilóg a 256 × 256 × 256 mm-es tálcáról.', 6000)
+  if (!m.asztalon) uzen(`Figyelem: a modell kilóg a ${A.szel} × ${A.mely} × ${A.mag} mm-es tálcáról.`, 6000)
   $('#szeletel').disabled = !m.asztalon
   $('#eredmeny').hidden = true
   asztalRajz()
@@ -384,7 +426,7 @@ function reszListaRajz() {
       nev.appendChild(minta); nev.appendChild(document.createTextNode(`Modell ${sz}. színe`))
       sor.appendChild(nev)
       const gombok = document.createElement('span'); gombok.className = 'gombok'
-      for (const k of REKESZ) {
+      for (const k of aktivRekeszek()) {
         const b = document.createElement('button'); b.textContent = k; b.style.background = rekeszSzin(k)
         b.setAttribute('aria-label', `Modell ${sz}. színe: ${k}. rekesz`)
         if (szalRekesz(m, sz) === k) b.classList.add('ki')
@@ -405,7 +447,7 @@ function reszListaRajz() {
     nev.textContent = r.festett ? `${r.nev} · festett (${m.festSzalak.map(sz => szalRekesz(m, sz)).join(', ')}. rekesz)` : r.nev
     sor.appendChild(nev)
     const gombok = document.createElement('span'); gombok.className = 'gombok'
-    for (const k of REKESZ) {
+    for (const k of aktivRekeszek()) {
       const b = document.createElement('button'); b.textContent = k; b.style.background = rekeszSzin(k)
       b.setAttribute('aria-label', `${r.nev}: ${k}. rekesz`)
       if (r.szal === k) b.classList.add('ki')
@@ -427,12 +469,15 @@ let pontKep = null
 function asztalRajz(eltolas = [0, 0]) {
   const cv = $('#asztal'), g = cv.getContext('2d')
   const W = cv.width = cv.clientWidth * devicePixelRatio, H = cv.height = cv.clientWidth * devicePixelRatio
-  const sc = W / 256
-  g.fillStyle = '#141f2b'; g.fillRect(0, 0, W, H)
+  const sc = W / Math.max(A.szel, A.mely)
+  g.fillStyle = '#0b121a'; g.fillRect(0, 0, W, H)
+  g.save(); g.translate(-A.x0 * sc, A.y0 * sc)  // a tálca bal alsó sarka a gép x0/y0-ja
+  g.fillStyle = '#141f2b'; g.fillRect(A.x0 * sc, H - (A.y0 + A.mely) * sc, A.szel * sc, A.mely * sc)
   g.strokeStyle = '#263746'; g.lineWidth = 1
-  for (let i = 0; i <= 256; i += 16) { g.beginPath(); g.moveTo(i * sc, 0); g.lineTo(i * sc, H); g.stroke(); g.beginPath(); g.moveTo(0, i * sc); g.lineTo(W, i * sc); g.stroke() }
+  for (let i = 0; i <= A.szel; i += 16) { g.beginPath(); g.moveTo((A.x0 + i) * sc, H - A.y0 * sc); g.lineTo((A.x0 + i) * sc, H - (A.y0 + A.mely) * sc); g.stroke() }
+  for (let i = 0; i <= A.mely; i += 16) { g.beginPath(); g.moveTo(A.x0 * sc, H - (A.y0 + i) * sc); g.lineTo((A.x0 + A.szel) * sc, H - (A.y0 + i) * sc); g.stroke() }
   const m = allapot.modell
-  if (!m) return
+  if (!m) { g.restore(); return }
   const dv = new DataView(m.stl)
   const n = dv.getUint32(80, true)
   const szin = REKESZ.map(r => lathato(rekeszSzin(r)))
@@ -469,9 +514,10 @@ function asztalRajz(eltolas = [0, 0]) {
   g.globalAlpha = 1
   // befoglaló keret: piros, ha kilóg a tálcáról
   const [x0, y0, x1, y1] = m.teglalap.map((v, i) => v + eltolas[i % 2])
-  const kint = x0 < 0 || y0 < 0 || x1 > 256 || y1 > 256 || m.zMax > 256
+  const kint = x0 < A.x0 || y0 < A.y0 || x1 > A.x0 + A.szel || y1 > A.y0 + A.mely || m.zMax > A.mag
   g.strokeStyle = kint ? '#ff6b6b' : '#65efd2'; g.lineWidth = Math.max(1, devicePixelRatio); g.setLineDash([6 * devicePixelRatio, 4 * devicePixelRatio])
   g.strokeRect(x0 * sc, H - y1 * sc, (x1 - x0) * sc, (y1 - y0) * sc); g.setLineDash([])
+  g.restore()
 }
 
 // ------------------------------------------------------------------ elhelyezés: forgatás X/Y/Z körül, mozgatás a tálcán
@@ -509,7 +555,7 @@ function forgat(t, szog) { allapot.helyzet[t] = normSzog(szog); helyAlkalmaz() }
 function mozgat(dx, dy) { allapot.helyzet.x += dx; allapot.helyzet.y += dy; helyAlkalmaz() }
 function huzasInit() {
   const cv = $('#asztal'); let huz = null
-  const mm = ev => { const r = cv.getBoundingClientRect(); return [(ev.clientX - r.left) / r.width * 256, (1 - (ev.clientY - r.top) / r.height) * 256] }
+  const mm = ev => { const r = cv.getBoundingClientRect(), M = Math.max(A.szel, A.mely); return [A.x0 + (ev.clientX - r.left) / r.width * M, A.y0 + (1 - (ev.clientY - r.top) / r.height) * M] }
   cv.addEventListener('pointerdown', ev => {
     const m = allapot.modell; if (!m) return
     const [x, y] = mm(ev), [x0, y0, x1, y1] = m.teglalap, t = 8
@@ -531,7 +577,7 @@ function elhelyezesEsemenyek() {
   document.querySelectorAll('#elhelyezes [data-mx], #elhelyezes [data-my]').forEach(b => b.addEventListener('click', () => {
     const l = +$('#lepes').value; mozgat((+b.dataset.mx || 0) * l, (+b.dataset.my || 0) * l)
   }))
-  $('#kozepre').addEventListener('click', () => { allapot.helyzet.x = 128; allapot.helyzet.y = 128; helyAlkalmaz() })
+  $('#kozepre').addEventListener('click', () => { allapot.helyzet.x = kozepX(); allapot.helyzet.y = kozepY(); helyAlkalmaz() })
   $('#alaphelyzet').addEventListener('click', () => {
     const m = allapot.modell; if (!m) return
     allapot.helyzet.rx = allapot.helyzet.ry = allapot.helyzet.rz = 0; helyAlkalmaz()
@@ -615,7 +661,8 @@ function fajlNev() {
   const sz = h.length > 1 ? `${h.length}szin` : szalNev(h[0]).replace(' @ECC2', '').replace(' @System', '')
   const lh = $('#retegVastag').value || elso(aktFolyamat().layer_height)
   const s = Math.round(allapot.eredmeny.ido / 60), ido = `${Math.floor(s / 60)}h${s % 60}m`
-  return `ECC2_0.4_${m}_${sz}_${lh}_${ido}.gcode`.replace(/[^\p{L}\p{N}_. -]/gu, '_')
+  const elotag = isCC2(allapot.gep) ? 'ECC2_0.4' : `${allapot.gep?.nev ?? 'gep'}_${allapot.gep?.fuvoka ?? ''}`
+  return `${elotag}_${m}_${sz}_${lh}_${ido}.gcode`.replace(/[^\p{L}\p{N}_. -]/gu, '_')
 }
 
 function eredmenyMutat(d, osszS) {

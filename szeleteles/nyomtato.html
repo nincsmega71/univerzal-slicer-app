@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0d151e">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'none'">
+<title>Univerzal Slicer – Nyomtató</title>
+<link rel="stylesheet" href="szeletel/szeletel.css">
+</head>
+<body>
+<header>
+ <button id="vissza" class="ikon" aria-label="Vissza">‹</button>
+ <h1>Nyomtató <span id="fejAl"></span></h1>
+</header>
+<main>
+ <section class="kartya">
+  <label>Gyártó <select id="gyarto"></select></label>
+  <label>Nyomtató <select id="gep"></select></label>
+  <dl id="gepAdat" class="adatRacs"></dl>
+  <label>Tálcatípus <select id="talcaTipus"></select><small>A tálcatípus az első réteg és a tálca hőfokát állítja (a szál profilja szerint).</small></label>
+ </section>
+
+ <section class="kartya" id="egyediLap" hidden>
+  <div class="canvasFej"><b>Egyedi gép adatai</b><small>a választott alap (Klipper / Marlin) fölé</small></div>
+  <div class="racs3">
+   <label>Asztal X (mm) <input type="number" id="egX" min="50" max="1000" step="1"></label>
+   <label>Asztal Y (mm) <input type="number" id="egY" min="50" max="1000" step="1"></label>
+   <label>Magasság Z (mm) <input type="number" id="egZ" min="50" max="1000" step="1"></label>
+  </div>
+  <label>Fúvóka (mm) <select id="egFuvoka"><option>0.2</option><option>0.4</option><option>0.6</option><option>0.8</option></select></label>
+  <label>Start G-kód <textarea id="egStart" rows="8" spellcheck="false"></textarea></label>
+  <label>End G-kód <textarea id="egEnd" rows="6" spellcheck="false"></textarea></label>
+  <small class="megj">A G-kódban a szokásos változók használhatók, pl. <code>[first_layer_temperature]</code>, <code>[first_layer_bed_temperature]</code>, <code>{nozzle_temperature_initial_layer[0]}</code>.</small>
+ </section>
+
+ <section class="kartya">
+  <div class="canvasFej"><b>Más gépek letöltése</b><small>OrcaSlicer profilok, internetről</small></div>
+  <div class="megj" id="letoltInfo">A beépített gépeken kívül az OrcaSlicer bármelyik gépprofilja letölthető (gép + nyomtatási beállítások; szálprofilnak az általános profilok és a filament-adatbázis szolgál).</div>
+  <label>Gyártó <select id="lGyarto"><option value="">– válassz –</option></select></label>
+  <label>Nyomtató <select id="lGep" disabled></select></label>
+  <button id="letolt" class="masodik" disabled>Letöltés</button>
+  <div id="letoltAllapot" class="megj"></div>
+  <div id="letoltottLista"></div>
+ </section>
+ <div id="uzenet" class="uzenet" hidden></div>
+</main>
+<script type="module" src="szeletel/nyomtato.js"></script>
+</body>
+</html>

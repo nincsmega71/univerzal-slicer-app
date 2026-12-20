@@ -92,6 +92,13 @@
             </intent-filter>
         </activity>
 
+        <!-- Nyomtató lap: gépválasztás, tálcatípus, egyedi gép, OrcaSlicer-profil letöltése -->
+        <activity
+            android:name=".NyomtatoActivity"
+            android:label="Nyomtató"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density"
+            android:windowSoftInputMode="adjustResize" />
         <!-- G-code vizsgáló: kép, összes beállítás, rétegek; színek, rekeszek, hőfokok, hűtés, sebesség módosítása -->
         <activity
             android:name=".GcodeVizsgaloActivity"

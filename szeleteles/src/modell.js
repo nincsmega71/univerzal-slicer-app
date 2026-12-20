@@ -2,7 +2,10 @@
 // Kimenet: egyesített bináris STL nyomtatókoordinátákban + lapokénti szál (festes) + befoglaló téglalap
 import { unzipSync, strFromU8 } from 'fflate'
 
-const ASZTAL = 256
+// a kiválasztott nyomtató asztala (gép-profilból; alapból a CC2: 256 × 256 × 256)
+let A = { x0: 0, y0: 0, szel: 256, mely: 256, mag: 256 }
+export function asztalBeallit(a) { if (a && a.szel > 0 && a.mely > 0) A = { x0: a.x0 || 0, y0: a.y0 || 0, szel: a.szel, mely: a.mely, mag: a.mag || 256 } }
+const elfer = (t, z) => t[0] >= A.x0 - 1e-6 && t[1] >= A.y0 - 1e-6 && t[2] <= A.x0 + A.szel + 1e-6 && t[3] <= A.y0 + A.mely + 1e-6 && z <= A.mag + 1e-6
 
 function stlHaromszogek(buf) {
   const u8 = new Uint8Array(buf)
@@ -249,8 +252,10 @@ export function modellOsszeallit(fajlok) {
   let mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9]
   for (let i = 0; i < tri.length; i += 3) for (let k = 0; k < 3; k++) { mn[k] = Math.min(mn[k], tri[i + k]); mx[k] = Math.max(mx[k], tri[i + k]) }
   // STL-nél (vagy pozíció nélküli 3MF-nél): a tálca közepére, Z=0-ra
-  const dx = kozepre ? ASZTAL / 2 - (mn[0] + mx[0]) / 2 : 0
-  const dy = kozepre ? ASZTAL / 2 - (mn[1] + mx[1]) / 2 : 0
+  // 3MF saját pozícióval: ha a választott gép asztalán nem fér el (más géphez készült), a közepére tesszük
+  if (!kozepre && !elfer([mn[0], mn[1], mx[0], mx[1]], mx[2] - mn[2])) kozepre = true
+  const dx = kozepre ? A.x0 + A.szel / 2 - (mn[0] + mx[0]) / 2 : 0
+  const dy = kozepre ? A.y0 + A.mely / 2 - (mn[1] + mx[1]) / 2 : 0
   const dz = -mn[2]
   const n = tri.length / 9
   const buf = new ArrayBuffer(84 + n * 50), dv = new DataView(buf)
@@ -292,7 +297,7 @@ export function modellOsszeallit(fajlok) {
     stl: buf, festes: f8, festKod, festSzalak, festElo: vanFestes ? festElo : null, reszek: reszLista, tobbExtruder, haromszog: n,
     teglalap: [mn[0] + dx, mn[1] + dy, mx[0] + dx, mx[1] + dy], zMax: mx[2] + dz,
     projektBeall,
-    asztalon: mn[0] + dx >= 0 && mn[1] + dy >= 0 && mx[0] + dx <= ASZTAL && mx[1] + dy <= ASZTAL && mx[2] + dz <= ASZTAL,
+    asztalon: elfer([mn[0] + dx, mn[1] + dy, mx[0] + dx, mx[1] + dy], mx[2] + dz),
   }
 }
 
@@ -349,6 +354,6 @@ export function elrendez(alap, h) {
   return {
     stl: buf, teglalap, zMax,
     meret: [umx[0] - umn[0], umx[1] - umn[1], zMax],
-    asztalon: teglalap[0] >= 0 && teglalap[1] >= 0 && teglalap[2] <= ASZTAL && teglalap[3] <= ASZTAL && zMax <= ASZTAL,
+    asztalon: elfer(teglalap, zMax),
   }
 }

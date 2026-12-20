@@ -1,4 +1,5 @@
 import ClipperLib from 'clipper-lib'
+import { asztalMeret } from './profil.js'
 import SABLON from './config_sablon.json' with { type: 'json' }
 // Univerzal Slicer – G-code utófeldolgozó a CC2-höz
 // A three-slicer kimenetét az ElegooSlicer formátumára hozza:
@@ -302,7 +303,11 @@ export function anyagSzamol(sorok, cfg, motorMm) {
   const gramm = terf.map((v, i) => v * (suruseg[i] || 1.24))
   const anyagMm = szalMm.reduce((a, b) => a + b, 0), anyagG = gramm.reduce((a, b) => a + b, 0)
   const hasznalt = szalMm.map((mm, i) => mm > 0.01 ? i + 1 : 0).filter(Boolean)
-  const szinvaltas = sorok.filter(s => s.startsWith('M6211 ') && !/ A1 /.test(s) && !/ L0\b/.test(s)).length
+  let szinvaltas = sorok.filter(s => s.startsWith('M6211 ') && !/ A1 /.test(s) && !/ L0\b/.test(s)).length
+  if (!szinvaltas && !sorok.some(s => s.startsWith('M6211 '))) {
+    // más gépek: a valódi szerszámváltások (T0–T3 sor, ha az előzőtől eltér) – a gyári indító T nem számít
+    let akt = -1; for (const s of sorok) if (s[0] === 'T' && /^T\d\s*$/.test(s)) { const t = +s[1]; if (akt >= 0 && t !== akt) szinvaltas++; akt = t }
+  }
   return { nSzal, szalMm, terf, gramm, ar, anyagMm, anyagG, hasznalt, szinvaltas, obliteseMm }
 }
 
@@ -899,9 +904,11 @@ export function toronyBeszuras(sorok, beall, oldal = 12) {
   if (!csere.size || !(x1 > x0)) return null
   const utolso = Math.max(...csere.keys())
   // hely: a modelltől (perem nélkül is) legalább 8 mm-re, a tálca szélétől 15 mm-re; a hátsó-jobb saroktól kezdve
-  const tav = 8, szel = 15, A = 256
+  const tav = 8, szel = 15
+  const asz = asztalMeret(beall.printable_area ?? beall.bed_shape) || { x0: 0, y0: 0, x1: 256, y1: 256 }
   const jelolt = []
-  for (const cy of [A - szel - oldal / 2, szel + oldal / 2, A / 2]) for (const cx of [A - szel - oldal / 2, szel + oldal / 2, A / 2]) jelolt.push([cx, cy])
+  const ys = [asz.y1 - szel - oldal / 2, asz.y0 + szel + oldal / 2, (asz.y0 + asz.y1) / 2], xs = [asz.x1 - szel - oldal / 2, asz.x0 + szel + oldal / 2, (asz.x0 + asz.x1) / 2]
+  for (const cy of ys) for (const cx of xs) jelolt.push([cx, cy])
   const jo = ([cx, cy]) => cx + oldal / 2 + tav < x0 || cx - oldal / 2 - tav > x1 || cy + oldal / 2 + tav < y0 || cy - oldal / 2 - tav > y1
   const hely = jelolt.find(jo)
   if (!hely) return null

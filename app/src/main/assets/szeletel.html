@@ -11,7 +11,7 @@
 <body>
 <header>
  <button id="vissza" class="ikon" aria-label="Vissza a nézegetőhöz">‹</button>
- <h1>Szeletelés <span>Centauri Carbon 2 · 0,4 mm</span></h1>
+ <h1>Szeletelés <span id="gepNev">Centauri Carbon 2 · 0,4 mm</span></h1>
 </header>
 <main>
  <section class="kartya">
@@ -40,7 +40,7 @@
  </section>
 
  <section class="kartya">
-  <div class="canvasFej"><b>CANVAS rekeszek</b><small id="hasznaltInfo">A modell az 1. rekeszből nyomtat</small></div>
+  <div class="canvasFej"><b id="canvasCim">CANVAS rekeszek</b><small id="hasznaltInfo">A modell az 1. rekeszből nyomtat</small></div>
   <div id="rekeszek">
    <div class="rekesz" data-r="1"><span class="rszam">1</span><input type="color" id="szin1" aria-label="Az 1. rekesz színe"><input type="text" id="kod1" class="szinkod" maxlength="7" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="#RRGGBB" aria-label="Az 1. rekesz színkódja"><select id="gy1" class="gyarto" aria-label="Az 1. rekesz filamentgyártója"></select><select id="szal1" class="termek" aria-label="Az 1. rekesz filamentje"></select><select id="szn1" class="szinlista" aria-label="Az 1. rekesz gyári színe" hidden></select></div>
    <div class="rekesz" data-r="2"><span class="rszam">2</span><input type="color" id="szin2" aria-label="A 2. rekesz színe"><input type="text" id="kod2" class="szinkod" maxlength="7" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="#RRGGBB" aria-label="A 2. rekesz színkódja"><select id="gy2" class="gyarto" aria-label="A 2. rekesz filamentgyártója"></select><select id="szal2" class="termek" aria-label="A 2. rekesz filamentje"></select><select id="szn2" class="szinlista" aria-label="A 2. rekesz gyári színe" hidden></select></div>
@@ -48,6 +48,7 @@
    <div class="rekesz" data-r="4"><span class="rszam">4</span><input type="color" id="szin4" aria-label="A 4. rekesz színe"><input type="text" id="kod4" class="szinkod" maxlength="7" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="#RRGGBB" aria-label="A 4. rekesz színkódja"><select id="gy4" class="gyarto" aria-label="A 4. rekesz filamentgyártója"></select><select id="szal4" class="termek" aria-label="A 4. rekesz filamentje"></select><select id="szn4" class="szinlista" aria-label="A 4. rekesz gyári színe" hidden></select></div>
   </div>
   <label>Folyamat <select id="folyamat"></select><small id="retegInfo"></small></label>
+  <label>Tálcatípus <select id="talcaTipus"></select></label>
   <div class="racs">
    <label>Támasz
     <select id="tamasz">

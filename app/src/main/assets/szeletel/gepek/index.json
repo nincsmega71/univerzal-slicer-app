@@ -1,0 +1,490 @@
+{
+ "forras": "OrcaSlicer resources/profiles (AGPL-3.0) + ElegooSlicer (CC2)",
+ "gepek": [
+  {
+   "azon": "elegoo_centauri_carbon_2_0_4_nozzle",
+   "gyarto": "Elegoo",
+   "nev": "Centauri Carbon 2",
+   "profil": "Elegoo Centauri Carbon 2 0.4 nozzle",
+   "fuvoka": 0.4,
+   "talcak": 4,
+   "kimenet": "gcode",
+   "meghajto": "elegoo_cc2",
+   "asztal": [
+    256,
+    256,
+    256
+   ],
+   "beepitett": true,
+   "forras": "ElegooSlicer (gyári)"
+  },
+  {
+   "azon": "elegoo_centauri_carbon_0_4_nozzle",
+   "gyarto": "Elegoo",
+   "nev": "Centauri Carbon",
+   "profil": "Elegoo Centauri Carbon 0.4 nozzle",
+   "fuvoka": 0.4,
+   "talcak": 1,
+   "kimenet": "gcode",
+   "meghajto": null,
+   "egyedi": false,
+   "asztal": [
+    256,
+    256,
+    256
+   ],
+   "beepitett": true,
+   "forras": "OrcaSlicer"
+  },
+  {
+   "azon": "elegoo_neptune_4_0_4_nozzle",
+   "gyarto": "Elegoo",
+   "nev": "Neptune 4",
+   "profil": "Elegoo Neptune 4 0.4 nozzle",
+   "fuvoka": 0.4,
+   "talcak": 1,
+   "kimenet": "gcode",
+   "meghajto": null,
+   "egyedi": false,
+   "asztal": [
+    230,
+    230,
+    265
+   ],
+   "beepitett": true,
+   "forras": "OrcaSlicer"
+  },
+  {
+   "azon": "elegoo_neptune_4_pro_0_4_nozzle",
+   "gyarto": "Elegoo",
+   "nev": "Neptune 4 Pro",
+   "profil": "Elegoo Neptune 4 Pro 0.4 nozzle",
+   "fuvoka": 0.4,
+   "talcak": 1,
+   "kimenet": "gcode",
+   "meghajto": null,
+   "egyedi": false,
+   "asztal": [
+    230,
+    230,
+    265
+   ],
+   "beepitett": true,
+   "forras": "OrcaSlicer"
+  },
+  {
+   "azon": "bambu_lab_a1_0_4_nozzle",
+   "gyarto": "Bambu Lab",
+   "nev": "A1",
+   "profil": "Bambu Lab A1 0.4 nozzle",
+   "fuvoka": 0.4,
+   "talcak": 4,
+   "kimenet": "gcode",
+   "meghajto": null,
+   "egyedi": false,
+   "asztal": [
+    256,
+    256,
+    256
+   ],
+   "beepitett": true,
+   "forras": "OrcaSlicer"
+  },
+  {
+   "azon": "bambu_lab_a1_mini_0_4_nozzle",
+   "gyarto": "Bambu Lab",
+   "nev": "A1 mini",
+   "profil": "Bambu Lab A1 mini 0.4 nozzle",
+   "fuvoka": 0.4,
+   "talcak": 4,
+   "kimenet": "gcode",
+   "meghajto": null,
+   "egyedi": false,
+   "asztal": [
+    180,
+    180,
+    180
+   ],
+   "beepitett": true,
+   "forras": "OrcaSlicer"
+  },
+  {
+   "azon": "bambu_lab_p1s_0_4_nozzle",
+   "gyarto": "Bambu Lab",
+   "nev": "P1S",
+   "profil": "Bambu Lab P1S 0.4 nozzle",
+   "fuvoka": 0.4,
+   "talcak": 4,
+   "kimenet": "gcode",
+   "meghajto": null,
+   "egyedi": false,
+   "asztal": [
+    256,
+    256,
+    250
+   ],
+   "beepitett": true,
+   "forras": "OrcaSlicer"
+  },
+  {
+   "azon": "bambu_lab_x1_carbon_0_4_nozzle",
+   "gyarto": "Bambu Lab",
+   "nev": "X1 Carbon",
+   "profil": "Bambu Lab X1 Carbon 0.4 nozzle",
+   "fuvoka": 0.4,
+   "talcak": 4,
+   "kimenet": "gcode",
+   "meghajto": null,
+   "egyedi": false,
+   "asztal": [
+    256,
+    256,
+    250
+   ],
+   "beepitett": true,
+   "forras": "OrcaSlicer"
+  },
+  {
+   "azon": "creality_k1c_0_4_nozzle",
+   "gyarto": "Creality",
+   "nev": "K1C",
+   "profil": "Creality K1C 0.4 nozzle",
+   "fuvoka": 0.4,
+   "talcak": 1,
+   "kimenet": "gcode",
+   "meghajto": null,
+   "egyedi": false,
+   "asztal": [
+    220,
+    220,
+    250
+   ],
+   "beepitett": true,
+   "forras": "OrcaSlicer"
+  },
+  {
+   "azon": "creality_k1_max_0_4_nozzle",
+   "gyarto": "Creality",
+   "nev": "K1 Max",
+   "profil": "Creality K1 Max (0.4 nozzle)",
+   "fuvoka": 0.4,
+   "talcak": 1,
+   "kimenet": "gcode",
+   "meghajto": null,
+   "egyedi": false,
+   "asztal": [
+    300,
+    300,
+    300
+   ],
+   "beepitett": true,
+   "forras": "OrcaSlicer"
+  },
+  {
+   "azon": "creality_k2_plus_0_4_nozzle",
+   "gyarto": "Creality",
+   "nev": "K2 Plus",
+   "profil": "Creality K2 Plus 0.4 nozzle",
+   "fuvoka": 0.4,
+   "talcak": 4,
+   "kimenet": "gcode",
+   "meghajto": null,
+   "egyedi": false,
+   "asztal": [
+    350,
+    350,
+    350
+   ],
+   "beepitett": true,
+   "forras": "OrcaSlicer"
+  },
+  {
+   "azon": "creality_ender_3_v3_se_0_4_nozzle",
+   "gyarto": "Creality",
+   "nev": "Ender-3 V3 SE",
+   "profil": "Creality Ender-3 V3 SE 0.4 nozzle",
+   "fuvoka": 0.4,
+   "talcak": 1,
+   "kimenet": "gcode",
+   "meghajto": null,
+   "egyedi": false,
+   "asztal": [
+    220,
+    220,
+    250
+   ],
+   "beepitett": true,
+   "forras": "OrcaSlicer"
+  },
+  {
+   "azon": "creality_ender_3_v3_ke_0_4_nozzle",
+   "gyarto": "Creality",
+   "nev": "Ender-3 V3 KE",
+   "profil": "Creality Ender-3 V3 KE 0.4 nozzle",
+   "fuvoka": 0.4,
+   "talcak": 1,
+   "kimenet": "gcode",
+   "meghajto": null,
+   "egyedi": false,
+   "asztal": [
+    220,
+    220,
+    245
+   ],
+   "beepitett": true,
+   "forras": "OrcaSlicer"
+  },
+  {
+   "azon": "prusa_mk4s_0_4_nozzle",
+   "gyarto": "Prusa",
+   "nev": "MK4S",
+   "profil": "Prusa MK4S 0.4 nozzle",
+   "fuvoka": 0.4,
+   "talcak": 1,
+   "kimenet": "gcode",
+   "meghajto": null,
+   "egyedi": false,
+   "asztal": [
+    250,
+    210,
+    220
+   ],
+   "beepitett": true,
+   "forras": "OrcaSlicer"
+  },
+  {
+   "azon": "prusa_core_one_0_4_nozzle",
+   "gyarto": "Prusa",
+   "nev": "CORE One",
+   "profil": "Prusa CORE One 0.4 nozzle",
+   "fuvoka": 0.4,
+   "talcak": 1,
+   "kimenet": "gcode",
+   "meghajto": null,
+   "egyedi": false,
+   "asztal": [
+    250,
+    220,
+    270
+   ],
+   "beepitett": true,
+   "forras": "OrcaSlicer"
+  },
+  {
+   "azon": "prusa_mini_0_4_nozzle",
+   "gyarto": "Prusa",
+   "nev": "MINI",
+   "profil": "Prusa MINI 0.4 nozzle",
+   "fuvoka": 0.4,
+   "talcak": 1,
+   "kimenet": "gcode",
+   "meghajto": null,
+   "egyedi": false,
+   "asztal": [
+    180,
+    180,
+    180
+   ],
+   "beepitett": true,
+   "forras": "OrcaSlicer"
+  },
+  {
+   "azon": "anycubic_kobra_3_0_4_nozzle",
+   "gyarto": "Anycubic",
+   "nev": "Kobra 3",
+   "profil": "Anycubic Kobra 3 0.4 nozzle",
+   "fuvoka": 0.4,
+   "talcak": 4,
+   "kimenet": "gcode",
+   "meghajto": null,
+   "egyedi": false,
+   "asztal": [
+    255,
+    255,
+    260
+   ],
+   "beepitett": true,
+   "forras": "OrcaSlicer"
+  },
+  {
+   "azon": "anycubic_kobra_s1_0_4_nozzle",
+   "gyarto": "Anycubic",
+   "nev": "Kobra S1",
+   "profil": "Anycubic Kobra S1 0.4 nozzle",
+   "fuvoka": 0.4,
+   "talcak": 4,
+   "kimenet": "gcode",
+   "meghajto": null,
+   "egyedi": false,
+   "asztal": [
+    250,
+    250,
+    250
+   ],
+   "beepitett": true,
+   "forras": "OrcaSlicer"
+  },
+  {
+   "azon": "sovol_sv06_0_4_nozzle",
+   "gyarto": "Sovol",
+   "nev": "SV06",
+   "profil": "Sovol SV06 0.4 nozzle",
+   "fuvoka": 0.4,
+   "talcak": 1,
+   "kimenet": "gcode",
+   "meghajto": null,
+   "egyedi": false,
+   "asztal": [
+    220,
+    220,
+    250
+   ],
+   "beepitett": true,
+   "forras": "OrcaSlicer"
+  },
+  {
+   "azon": "sovol_sv08_0_4_nozzle",
+   "gyarto": "Sovol",
+   "nev": "SV08",
+   "profil": "Sovol SV08 0.4 nozzle",
+   "fuvoka": 0.4,
+   "talcak": 1,
+   "kimenet": "gcode",
+   "meghajto": null,
+   "egyedi": false,
+   "asztal": [
+    350,
+    350,
+    345
+   ],
+   "beepitett": true,
+   "forras": "OrcaSlicer"
+  },
+  {
+   "azon": "qidi_q1_pro_0_4_nozzle",
+   "gyarto": "QIDI",
+   "nev": "Q1 Pro",
+   "profil": "Qidi Q1 Pro 0.4 nozzle",
+   "fuvoka": 0.4,
+   "talcak": 1,
+   "kimenet": "gcode",
+   "meghajto": null,
+   "egyedi": false,
+   "asztal": [
+    245,
+    245,
+    240
+   ],
+   "beepitett": true,
+   "forras": "OrcaSlicer"
+  },
+  {
+   "azon": "qidi_x_plus_3_0_4_nozzle",
+   "gyarto": "QIDI",
+   "nev": "X-Plus 3",
+   "profil": "Qidi X-Plus 3 0.4 nozzle",
+   "fuvoka": 0.4,
+   "talcak": 1,
+   "kimenet": "gcode",
+   "meghajto": null,
+   "egyedi": false,
+   "asztal": [
+    280,
+    280,
+    270
+   ],
+   "beepitett": true,
+   "forras": "OrcaSlicer"
+  },
+  {
+   "azon": "flashforge_adventurer_5m_0_4_nozzle",
+   "gyarto": "Flashforge",
+   "nev": "Adventurer 5M",
+   "profil": "Flashforge Adventurer 5M 0.4 Nozzle",
+   "fuvoka": 0.4,
+   "talcak": 1,
+   "kimenet": "gcode",
+   "meghajto": null,
+   "egyedi": false,
+   "asztal": [
+    220,
+    220,
+    220
+   ],
+   "beepitett": true,
+   "forras": "OrcaSlicer"
+  },
+  {
+   "azon": "flashforge_ad5x_0_4_nozzle",
+   "gyarto": "Flashforge",
+   "nev": "AD5X",
+   "profil": "Flashforge AD5X 0.4 nozzle",
+   "fuvoka": 0.4,
+   "talcak": 4,
+   "kimenet": "gcode",
+   "meghajto": null,
+   "egyedi": false,
+   "asztal": [
+    220,
+    220,
+    220
+   ],
+   "beepitett": true,
+   "forras": "OrcaSlicer"
+  },
+  {
+   "azon": "voron_2_4_300_0_4_nozzle",
+   "gyarto": "Voron",
+   "nev": "Voron 2.4 300",
+   "profil": "Voron 2.4 300 0.4 nozzle",
+   "fuvoka": 0.4,
+   "talcak": 1,
+   "kimenet": "gcode",
+   "meghajto": null,
+   "egyedi": false,
+   "asztal": [
+    300,
+    300,
+    275
+   ],
+   "beepitett": true,
+   "forras": "OrcaSlicer"
+  },
+  {
+   "azon": "myklipper_0_4_nozzle",
+   "gyarto": "Egyedi",
+   "nev": "Egyedi gép – Klipper",
+   "profil": "MyKlipper 0.4 nozzle",
+   "fuvoka": 0.4,
+   "talcak": 1,
+   "kimenet": "gcode",
+   "meghajto": null,
+   "egyedi": true,
+   "asztal": [
+    250,
+    250,
+    250
+   ],
+   "beepitett": true,
+   "forras": "OrcaSlicer"
+  },
+  {
+   "azon": "mymarlin_0_4_nozzle",
+   "gyarto": "Egyedi",
+   "nev": "Egyedi gép – Marlin",
+   "profil": "MyMarlin 0.4 nozzle",
+   "fuvoka": 0.4,
+   "talcak": 1,
+   "kimenet": "gcode",
+   "meghajto": null,
+   "egyedi": true,
+   "asztal": [
+    250,
+    250,
+    250
+   ],
+   "beepitett": true,
+   "forras": "OrcaSlicer"
+  }
+ ]
+}
