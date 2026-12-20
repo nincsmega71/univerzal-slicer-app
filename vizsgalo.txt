@@ -1,0 +1,1 @@
+VIZSGALO_EREDMENY {"retegek":180,"szalak":["T0 PETG"],"kep":1,"beallitasok":642,"valtozas":7,"utanaSzalak":["T0 #1E6FD9","T1 #FFFFFF"],"utanaValtas":1,"ido":["2h 23m 7s","2h 34m 35s"],"ms":1684}", source: https://appassets.androidplatform.net/szeletel/vizsgalo.js (9)

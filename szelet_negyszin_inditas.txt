@@ -1,0 +1,7 @@
+Starting: Intent { act=android.intent.action.VIEW dat=content://media/... typ=model/3mf flg=0x1 cmp=hu.forma.univerzalslicer/hu.forma.slicer3d.SzeletelesActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: hu.forma.univerzalslicer/hu.forma.slicer3d.SzeletelesActivity
+TotalTime: 757
+WaitTime: 760
+Complete

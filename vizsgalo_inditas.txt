@@ -1,0 +1,7 @@
+Starting: Intent { act=android.intent.action.VIEW dat=content://media/... typ=text/x-gcode flg=0x1 cmp=hu.forma.univerzalslicer/hu.forma.slicer3d.GcodeVizsgaloActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: hu.forma.univerzalslicer/hu.forma.slicer3d.GcodeVizsgaloActivity
+TotalTime: 716
+WaitTime: 749
+Complete

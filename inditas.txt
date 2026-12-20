@@ -1,0 +1,7 @@
+Starting: Intent { cmp=hu.forma.univerzalslicer/hu.forma.slicer3d.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: hu.forma.univerzalslicer/hu.forma.slicer3d.MainActivity
+TotalTime: 2650
+WaitTime: 2658
+Complete

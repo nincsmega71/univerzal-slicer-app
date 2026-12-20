@@ -1,0 +1,8 @@
+        * ActivityRecord{70434d5 u0 hu.forma.univerzalslicer/hu.forma.slicer3d.MainActivity t8}
+    * Hist  #0: ActivityRecord{70434d5 u0 hu.forma.univerzalslicer/hu.forma.slicer3d.MainActivity t8}
+    Resumed: ActivityRecord{70434d5 u0 hu.forma.univerzalslicer/hu.forma.slicer3d.MainActivity t8}
+    mSystemBarColorApps={ActivityRecord{70434d5 u0 hu.forma.univerzalslicer/hu.forma.slicer3d.MainActivity t8}}
+    topResumedActivity=ActivityRecord{70434d5 u0 hu.forma.univerzalslicer/hu.forma.slicer3d.MainActivity t8}
+  ResumedActivity: ActivityRecord{70434d5 u0 hu.forma.univerzalslicer/hu.forma.slicer3d.MainActivity t8}
+  deepestLastOrientationSource=ActivityRecord{70434d5 u0 hu.forma.univerzalslicer/hu.forma.slicer3d.MainActivity t8}
+  mFocusedApp=ActivityRecord{70434d5 u0 hu.forma.univerzalslicer/hu.forma.slicer3d.MainActivity t8}

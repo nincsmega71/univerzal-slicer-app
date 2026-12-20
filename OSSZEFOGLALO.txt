@@ -1,0 +1,11 @@
+✅ Telepítés sikeres
+Indítás: TotalTime: 2650
+✅ 3.1: octet-stream fájlnál is megjelenik a 'Megnyitás ezzel' listában
+✅ 3.2: 1 példány fut (singleTask)
+✅ Szeletelő – konzol_a: 180 réteg, 2 ó 58 p (Elegoo 2 ó 23 p, +25%), 23.72 g (Elegoo 23.88 g, -0.7%), szeletelés 12.0 s, összesen 18.5 s, szintezés {'a': [15.725999999999999, 139.481], 'b': [135.019, 230.808], 'db': [7, 6]}
+✅ CC2-küldés: a natív híd (Kotlin, CC2-Távvezérlő kliens) betöltődik
+❌ Szeletelő – ajtoszam: nincs eredmény 600 s alatt
+✅ Szeletelő – negyszin: 186 réteg, 18 ó 4 p, 332.51 g, 558 színváltás, szerszámok T0, T1, T2, T3, indulás: M6211 A1 L200 T0 Q245 R245 S245, szeletelés 2.1 s
+✅ G-code vizsgáló – Konzol A: {"retegek":180,"szalak":["T0 PETG"],"kep":1,"beallitasok":642,"valtozas":7,"utanaSzalak":["T0 #1E6FD9","T1 #FFFFFF"],"utanaValtas":1,"ido":["2h 23m 7s","2h 34m 35s"],"ms":1684}", source: https://appassets.androidplatform.net/szeletel/vizsgalo.js (9)
+✅ Nincs összeomlás
+⚠️ JS-konzol üzenetek: 1 sor (js_konzol.txt)

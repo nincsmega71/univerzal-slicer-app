@@ -1,0 +1,340 @@
+--------- beginning of system
+12-20 22:19:25.467   508  1849 I ActivityManager: Force stopping hu.forma.univerzalslicer appid=10141 user=0: from pid 3578
+12-20 22:19:25.471   508   530 D DisplayManagerService: Drop pending events for gone uid 10141
+12-20 22:19:25.475   508  1849 I ActivityManager: Killing 3427:hu.forma.univerzalslicer/u0a141 (adj 0): stop hu.forma.univerzalslicer due to from pid 3578
+12-20 22:19:25.476   508  1849 D CompatibilityChangeReporter: Compat change id reported: 261072174; UID 10141; state: ENABLED
+--------- beginning of main
+12-20 22:19:25.477  3452  3452 I cr_ChildProcessService: Destroying ChildProcessService pid=3452
+12-20 22:19:25.479   508  1849 I ActivityManager: Killing 3452:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a141i4 (adj 0): isolated not needed
+12-20 22:19:25.479  3452  3452 I ocessService0:0: System.exit called, status: 0
+12-20 22:19:25.479  3452  3452 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-20 22:19:25.481   508  1849 W ActivityTaskManager: Force removing ActivityRecord{b8b4767 u0 hu.forma.univerzalslicer/hu.forma.slicer3d.SzeletelesActivity t12 f}}: app died, no saved state
+12-20 22:19:25.483   806   845 V WindowManagerShell: Transition requested: android.os.BinderProxy@c848b39 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=12 displayId=0 isRunning=false baseIntent=Intent { act=android.intent.action.VIEW dat=content://media/... typ=model/3mf flg=0x10000001 cmp=hu.forma.univerzalslicer/hu.forma.slicer3d.SzeletelesActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{hu.forma.univerzalslicer/hu.forma.slicer3d.SzeletelesActivity} numActivities=0 lastActiveTime=796350 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@df0d57e} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-20 22:19:25.507   388   388 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-20 22:19:25.540  1014  1014 D CarrierSvcBindHelper: onHandleForceStop: [hu.forma.univerzalslicer]
+12-20 22:19:25.540  1014  1014 D CarrierSvcBindHelper: No carrier app for: 0
+--------- beginning of kernel
+12-20 22:19:25.746     0     0 I binder_alloc: 3427: binder_alloc_buf, no vma
+12-20 22:19:25.747     0     0 I binder  : cannot allocate buffer: vma cleared, target dead or dying
+12-20 22:19:25.747     0     0 I binder  : 508:533 transaction async to 3427:0 failed 185503/29189/-3, size 864-16 line 3406
+12-20 22:19:25.556   508   533 E IPCThreadState: Binder transaction failure: 185503/29189/-3
+12-20 22:19:25.556   508   533 W WindowManager: Failed to deliver inset control state change to w=Window{52ae588 u0 hu.forma.univerzalslicer/hu.forma.slicer3d.SzeletelesActivity}
+12-20 22:19:25.556   508   533 W WindowManager: android.os.DeadObjectException
+12-20 22:19:25.556   508   533 W WindowManager: 	at android.os.BinderProxy.transactNative(Native Method)
+12-20 22:19:25.556   508   533 W WindowManager: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-20 22:19:25.556   508   533 W WindowManager: 	at android.view.IWindow$Stub$Proxy.insetsControlChanged(IWindow.java:479)
+12-20 22:19:25.556   508   533 W WindowManager: 	at com.android.server.wm.WindowState.notifyInsetsControlChanged(WindowState.java:3802)
+12-20 22:19:25.556   508   533 W WindowManager: 	at com.android.server.wm.InsetsStateController.lambda$notifyPendingInsetsControlChanged$3(InsetsStateController.java:343)
+12-20 22:19:25.556   508   533 W WindowManager: 	at com.android.server.wm.InsetsStateController.$r8$lambda$8yykPRG1GyNq_J17QvL9d5xANMc(InsetsStateController.java:0)
+12-20 22:19:25.556   508   533 W WindowManager: 	at com.android.server.wm.InsetsStateController$$ExternalSyntheticLambda2.run(R8$$SyntheticClass:0)
+12-20 22:19:25.556   508   533 W WindowManager: 	at com.android.server.wm.WindowAnimator.executeAfterPrepareSurfacesRunnables(WindowAnimator.java:294)
+12-20 22:19:25.556   508   533 W WindowManager: 	at com.android.server.wm.WindowAnimator.animate(WindowAnimator.java:202)
+12-20 22:19:25.556   508   533 W WindowManager: 	at com.android.server.wm.WindowAnimator.lambda$new$1(WindowAnimator.java:99)
+12-20 22:19:25.556   508   533 W WindowManager: 	at com.android.server.wm.WindowAnimator.$r8$lambda$aHNu1uhcqxihX5NZc4McDDQPAyw(WindowAnimator.java:0)
+12-20 22:19:25.556   508   533 W WindowManager: 	at com.android.server.wm.WindowAnimator$$ExternalSyntheticLambda1.doFrame(R8$$SyntheticClass:0)
+12-20 22:19:25.556   508   533 W WindowManager: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1337)
+12-20 22:19:25.556   508   533 W WindowManager: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1348)
+12-20 22:19:25.556   508   533 W WindowManager: 	at android.view.Choreographer.doCallbacks(Choreographer.java:952)
+12-20 22:19:25.556   508   533 W WindowManager: 	at android.view.Choreographer.doFrame(Choreographer.java:878)
+12-20 22:19:25.556   508   533 W WindowManager: 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:1322)
+12-20 22:19:25.556   508   533 W WindowManager: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-20 22:19:25.556   508   533 W WindowManager: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-20 22:19:25.556   508   533 W WindowManager: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-20 22:19:25.556   508   533 W WindowManager: 	at android.os.Looper.loop(Looper.java:294)
+12-20 22:19:25.556   508   533 W WindowManager: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-20 22:19:25.556   508   533 W WindowManager: 	at com.android.server.ServiceThread.run(ServiceThread.java:46)
+12-20 22:19:25.576   324   324 I Zygote  : Process 3427 exited due to signal 9 (Killed)
+12-20 22:19:25.577   508  1752 I ImeTracker: hu.forma.univerzalslicer:73d6dac0: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-20 22:19:25.577   508  1752 I ImeTracker: hu.forma.univerzalslicer:73d6dac0: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-20 22:19:25.600   806   845 V WindowManagerShell: onTransitionReady android.os.BinderProxy@c848b39: {id=15 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@a56e5fb} m=CLOSE f=NONE leash=Surface(name=Task=12)/@0xe0b7adf sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@c349618} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x1cd732c sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{54efaba token=android.os.Binder@1334fe5})/@0xd99a1f5 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-20 22:19:25.600   806   845 V WindowManagerShell: Playing animation for (#15)android.os.BinderProxy@c848b39@0
+12-20 22:19:25.600   806   845 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@5161146
+12-20 22:19:25.601   806   845 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@5ccdf07
+12-20 22:19:25.601   806   845 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@a994834
+12-20 22:19:25.601   806   845 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@37bc65d
+12-20 22:19:25.601   806   845 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-20 22:19:25.601   806   845 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@b11fbd2
+12-20 22:19:25.601   806   845 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@7ce64a3
+12-20 22:19:25.601   806   845 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@e9cb3a0
+12-20 22:19:25.601   806   845 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=15 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@a56e5fb} m=CLOSE f=NONE leash=Surface(name=Task=12)/@0xe0b7adf sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@c349618} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x1cd732c sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{54efaba token=android.os.Binder@1334fe5})/@0xd99a1f5 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-20 22:19:25.601   806   845 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@5336b59, appThread = android.app.IApplicationThread$Stub$Proxy@170031e, debugName = QuickstepLaunchHome }}
+12-20 22:19:25.601   806   845 V WindowManagerShell:  Delegate animation for #15 to null
+12-20 22:19:25.601   806   845 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@4d8a7ff
+12-20 22:19:25.601   806   845 V WindowManagerShell: start default transition animation, info = {id=15 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@a56e5fb} m=CLOSE f=NONE leash=Surface(name=Task=12)/@0xe0b7adf sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@c349618} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x1cd732c sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{54efaba token=android.os.Binder@1334fe5})/@0xd99a1f5 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-20 22:19:25.602   508   529 V WindowManager: Sent Transition #15 createdAt=12-20 22:19:25.481 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=12 displayId=0 isRunning=false baseIntent=Intent { act=android.intent.action.VIEW dat=content://media/... typ=model/3mf flg=0x10000001 cmp=hu.forma.univerzalslicer/hu.forma.slicer3d.SzeletelesActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{hu.forma.univerzalslicer/hu.forma.slicer3d.SzeletelesActivity} numActivities=0 lastActiveTime=796350 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{15ed857 Task{ab8f914 #12 type=standard A=10141:hu.forma.univerzalslicer}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-20 22:19:25.602   508   529 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-20 22:19:25.603   508  3419 V ActivityManager: Got obituary of 3427:hu.forma.univerzalslicer
+12-20 22:19:25.603   508  2900 I WindowManager: WIN DEATH: Window{52ae588 u0 hu.forma.univerzalslicer/hu.forma.slicer3d.SzeletelesActivity}
+12-20 22:19:25.604   508  2900 W InputManager-JNI: Input channel object '52ae588 hu.forma.univerzalslicer/hu.forma.slicer3d.SzeletelesActivity (client)' was disposed without first being removed with the input manager!
+12-20 22:19:25.604   806   845 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@2e81656 animAttr=0x10 type=CLOSE isEntrance=true
+12-20 22:19:25.604   806   845 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@d811aad animAttr=0x11 type=CLOSE isEntrance=false
+12-20 22:19:25.606   508   529 V WindowManager:     info={id=15 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{15ed857 Task{ab8f914 #12 type=standard A=10141:hu.forma.univerzalslicer}}} m=CLOSE f=NONE leash=Surface(name=Task=12)/@0x2359df1 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{2e2a35b Task{65f5d64 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x38b45af sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{54efaba token=android.os.Binder@1334fe5})/@0x5cffe5e sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-20 22:19:25.606   508   542 I libprocessgroup: Successfully killed process cgroup uid 99004 pid 3452 in 126ms
+12-20 22:19:25.613   806   845 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@4d8a7ff
+12-20 22:19:25.615   508  1890 D CompatibilityChangeReporter: Compat change id reported: 161252188; UID 10141; state: DISABLED
+12-20 22:19:25.618   508   530 D DisplayManagerService: Drop pending events for gone uid 99004
+12-20 22:19:25.620   948   948 I Zygote  : Process 3452 exited cleanly (0)
+12-20 22:19:25.622   508  1890 D CompatibilityChangeReporter: Compat change id reported: 149924527; UID 10141; state: ENABLED
+12-20 22:19:25.622   508  1890 D CompatibilityChangeReporter: Compat change id reported: 132649864; UID 10141; state: DISABLED
+12-20 22:19:25.623   508  1621 I ImeTracker: com.android.launcher3:339c1c96: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-20 22:19:25.623   508  1621 I ImeTracker: com.android.launcher3:339c1c96: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-20 22:19:25.628   806   845 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#15)android.os.BinderProxy@c848b39@0
+12-20 22:19:25.629   508   529 V WindowManager: Finish Transition #15: created at 12-20 22:19:25.481 collect-started=0.063ms request-sent=0.491ms started=7.539ms ready=7.53ms sent=115.234ms finished=147.49ms
+12-20 22:19:25.630   508  2900 W WindowManager: Exception thrown during dispatchAppVisibility Window{52ae588 u0 hu.forma.univerzalslicer/hu.forma.slicer3d.SzeletelesActivity EXITING}
+12-20 22:19:25.630   508  2900 W WindowManager: android.os.DeadObjectException
+12-20 22:19:25.630   508  2900 W WindowManager: 	at android.os.BinderProxy.transactNative(Native Method)
+12-20 22:19:25.630   508  2900 W WindowManager: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-20 22:19:25.630   508  2900 W WindowManager: 	at android.view.IWindow$Stub$Proxy.dispatchAppVisibility(IWindow.java:546)
+12-20 22:19:25.630   508  2900 W WindowManager: 	at com.android.server.wm.WindowState.sendAppVisibilityToClients(WindowState.java:3271)
+12-20 22:19:25.630   508  2900 W WindowManager: 	at com.android.server.wm.WindowContainer.sendAppVisibilityToClients(WindowContainer.java:1221)
+12-20 22:19:25.630   508  2900 W WindowManager: 	at com.android.server.wm.WindowToken.setClientVisible(WindowToken.java:409)
+12-20 22:19:25.630   508  2900 W WindowManager: 	at com.android.server.wm.ActivityRecord.setClientVisible(ActivityRecord.java:6946)
+12-20 22:19:25.630   508  2900 W WindowManager: 	at com.android.server.wm.ActivityRecord.postApplyAnimation(ActivityRecord.java:5637)
+12-20 22:19:25.630   508  2900 W WindowManager: 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5580)
+12-20 22:19:25.630   508  2900 W WindowManager: 	at com.android.server.wm.Transition.finishTransition(Transition.java:1151)
+12-20 22:19:25.630   508  2900 W WindowManager: 	at com.android.server.wm.TransitionController.finishTransition(TransitionController.java:868)
+12-20 22:19:25.630   508  2900 W WindowManager: 	at com.android.server.wm.WindowOrganizerController.finishTransition(WindowOrganizerController.java:396)
+12-20 22:19:25.630   508  2900 W WindowManager: 	at android.window.IWindowOrganizerController$Stub.onTransact(IWindowOrganizerController.java:286)
+12-20 22:19:25.630   508  2900 W WindowManager: 	at com.android.server.wm.WindowOrganizerController.onTransact(WindowOrganizerController.java:181)
+12-20 22:19:25.630   508  2900 W WindowManager: 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-20 22:19:25.630   508  2900 W WindowManager: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-20 22:19:25.630   508  2900 I Process : Sending signal. PID: 3427 SIG: 9
+12-20 22:19:25.631   508  2900 W WindowManager: Failed to deliver inset control state change to w=Window{52ae588 u0 hu.forma.univerzalslicer/hu.forma.slicer3d.SzeletelesActivity EXITING}
+12-20 22:19:25.631   508  2900 W WindowManager: android.os.DeadObjectException
+12-20 22:19:25.631   508  2900 W WindowManager: 	at android.os.BinderProxy.transactNative(Native Method)
+12-20 22:19:25.631   508  2900 W WindowManager: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-20 22:19:25.631   508  2900 W WindowManager: 	at android.view.IWindow$Stub$Proxy.insetsControlChanged(IWindow.java:479)
+12-20 22:19:25.631   508  2900 W WindowManager: 	at com.android.server.wm.WindowState.notifyInsetsControlChanged(WindowState.java:3802)
+12-20 22:19:25.631   508  2900 W WindowManager: 	at com.android.server.wm.InsetsStateController.lambda$notifyPendingInsetsControlChanged$3(InsetsStateController.java:343)
+12-20 22:19:25.631   508  2900 W WindowManager: 	at com.android.server.wm.InsetsStateController.$r8$lambda$8yykPRG1GyNq_J17QvL9d5xANMc(InsetsStateController.java:0)
+12-20 22:19:25.631   508  2900 W WindowManager: 	at com.android.server.wm.InsetsStateController$$ExternalSyntheticLambda2.run(R8$$SyntheticClass:0)
+12-20 22:19:25.631   508  2900 W WindowManager: 	at com.android.server.wm.WindowAnimator.executeAfterPrepareSurfacesRunnables(WindowAnimator.java:294)
+12-20 22:19:25.631   508  2900 W WindowManager: 	at com.android.server.wm.RootWindowContainer.performSurfacePlacementNoTrace(RootWindowContainer.java:811)
+12-20 22:19:25.631   508  2900 W WindowManager: 	at com.android.server.wm.RootWindowContainer.performSurfacePlacement(RootWindowContainer.java:756)
+12-20 22:19:25.631   508  2900 W WindowManager: 	at com.android.server.wm.WindowSurfacePlacer.performSurfacePlacementLoop(WindowSurfacePlacer.java:177)
+12-20 22:19:25.631   508  2900 W WindowManager: 	at com.android.server.wm.WindowSurfacePlacer.performSurfacePlacement(WindowSurfacePlacer.java:126)
+12-20 22:19:25.631   508  2900 W WindowManager: 	at com.android.server.wm.WindowSurfacePlacer.performSurfacePlacement(WindowSurfacePlacer.java:115)
+12-20 22:19:25.631   508  2900 W WindowManager: 	at com.android.server.wm.WindowState.setupWindowForRemoveOnExit(WindowState.java:2538)
+12-20 22:19:25.631   508  2900 W WindowManager: 	at com.android.server.wm.WindowState.removeIfPossible(WindowState.java:2498)
+12-20 22:19:25.631   508  2900 W WindowManager: 	at com.android.server.wm.WindowToken.removeAllWindowsIfPossible(WindowToken.java:249)
+12-20 22:19:25.631   508  2900 W WindowManager: 	at com.android.server.wm.ActivityRecord.removeIfPossible(ActivityRecord.java:4259)
+12-20 22:19:25.631   508  2900 W WindowManager: 	at com.android.server.wm.ActivityRecord.handleCompleteDeferredRemoval(ActivityRecord.java:4266)
+12-20 22:19:25.631   508  2900 W WindowManager: 	at com.android.server.wm.WindowContainer.handleCompleteDeferredRemoval(WindowContainer.java:1396)
+12-20 22:19:25.631   508  2900 W WindowManager: 	at com.android.server.wm.TaskFragment.handleCompleteDeferredRemoval(TaskFragment.java:2844)
+12-20 22:19:25.631   508  2900 W WindowManager: 	at com.android.server.wm.WindowContainer.handleCompleteDeferredRemoval(WindowContainer.java:1396)
+12-20 22:19:25.631   508  2900 W WindowManager: 	at com.android.server.wm.WindowContainer.handleCompleteDeferredRemoval(WindowContainer.java:1396)
+12-20 22:19:25.631   508  2900 W WindowManager: 	at com.android.server.wm.WindowContainer.handleCompleteDeferredRemoval(WindowContainer.java:1396)
+12-20 22:19:25.631   508  2900 W WindowManager: 	at com.android.server.wm.WindowContainer.handleCompleteDeferredRemoval(WindowContainer.java:1396)
+12-20 22:19:25.631   508  2900 W WindowManager: 	at com.android.server.wm.WindowContainer.handleCompleteDeferredRemoval(WindowContainer.java:1396)
+12-20 22:19:25.631   508  2900 W WindowManager: 	at com.android.server.wm.WindowContainer.handleCompleteDeferredRemoval(WindowContainer.java:1396)
+12-20 22:19:25.631   508  2900 W WindowManager: 	at com.android.server.wm.DisplayContent.handleCompleteDeferredRemoval(DisplayContent.java:3382)
+12-20 22:19:25.631   508  2900 W WindowManager: 	at com.android.server.wm.Transition.finishTransition(Transition.java:1322)
+12-20 22:19:25.631   508  2900 W WindowManager: 	at com.android.server.wm.TransitionController.finishTransition(TransitionController.java:868)
+12-20 22:19:25.631   508  2900 W WindowManager: 	at com.android.server.wm.WindowOrganizerController.finishTransition(WindowOrganizerController.java:396)
+12-20 22:19:25.631   508  2900 W WindowManager: 	at android.window.IWindowOrganizerController$Stub.onTransact(IWindowOrganizerController.java:286)
+12-20 22:19:25.631   508  2900 W WindowManager: 	at com.android.server.wm.WindowOrganizerController.onTransact(WindowOrganizerController.java:181)
+12-20 22:19:25.631   508  2900 W WindowManager: 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-20 22:19:25.631   508  2900 W WindowManager: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-20 22:19:25.636   806   845 V WindowManagerShell: Track 0 became idle
+12-20 22:19:25.636   806   845 V WindowManagerShell: All active transition animations finished
+12-20 22:19:25.638   508   532 W ActivityManager: setHasOverlayUi called on unknown pid: 3427
+12-20 22:19:25.639   508  1890 W ActivityTaskManager: callingPackage for (uid=2000, pid=3587) has no WPC
+12-20 22:19:25.640   508  1890 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10141; state: DISABLED
+12-20 22:19:25.640   508  1890 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10141; state: DISABLED
+12-20 22:19:25.640   508  1890 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10141; state: DISABLED
+12-20 22:19:25.640   508  1890 D CompatibilityChangeReporter: Compat change id reported: 265451093; UID 10141; state: DISABLED
+12-20 22:19:25.640   508  1890 D CompatibilityChangeReporter: Compat change id reported: 265456536; UID 10141; state: DISABLED
+12-20 22:19:25.640   508  1890 D CompatibilityChangeReporter: Compat change id reported: 255940284; UID 10141; state: DISABLED
+12-20 22:19:25.640   508  1890 D CompatibilityChangeReporter: Compat change id reported: 236283604; UID 10141; state: DISABLED
+12-20 22:19:25.641   508  1890 D CompatibilityChangeReporter: Compat change id reported: 263959004; UID 10141; state: DISABLED
+12-20 22:19:25.641   508  1890 D CompatibilityChangeReporter: Compat change id reported: 264304459; UID 10141; state: DISABLED
+12-20 22:19:25.641   508  1890 D CompatibilityChangeReporter: Compat change id reported: 264301586; UID 10141; state: DISABLED
+12-20 22:19:25.641   508  1890 D CompatibilityChangeReporter: Compat change id reported: 254631730; UID 10141; state: DISABLED
+12-20 22:19:25.642   508  1890 D CompatibilityChangeReporter: Compat change id reported: 273509367; UID 10141; state: DISABLED
+12-20 22:19:25.642   508  1890 D CompatibilityChangeReporter: Compat change id reported: 263259275; UID 10141; state: DISABLED
+12-20 22:19:25.642   508  1890 D CompatibilityChangeReporter: Compat change id reported: 174042980; UID 10141; state: DISABLED
+12-20 22:19:25.642   508  1890 D CompatibilityChangeReporter: Compat change id reported: 174042936; UID 10141; state: DISABLED
+12-20 22:19:25.642   508  1890 D CompatibilityChangeReporter: Compat change id reported: 181136395; UID 10141; state: DISABLED
+12-20 22:19:25.643   508  1890 D CompatibilityChangeReporter: Compat change id reported: 194480991; UID 10141; state: ENABLED
+12-20 22:19:25.645   508  1890 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10141; state: DISABLED
+12-20 22:19:25.646   508  1890 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10141; state: DISABLED
+12-20 22:19:25.646   508  1890 D CompatibilityChangeReporter: Compat change id reported: 197654537; UID 10141; state: ENABLED
+12-20 22:19:25.647   508  1890 V SplashScreenExceptionList: SplashScreen checking exception for package hu.forma.univerzalslicer (target sdk:34) -> false
+12-20 22:19:25.648   508  1890 D CompatibilityChangeReporter: Compat change id reported: 205907456; UID 10141; state: ENABLED
+12-20 22:19:25.652   806   880 D SplashScreenView: Build android.window.SplashScreenView{a943eb V.E...... ......ID 0,0-0,0}
+12-20 22:19:25.652   806   880 D SplashScreenView: Icon: view: android.widget.ImageView{d85b548 V.ED..... ......I. 0,0-0,0 #10204f0 android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@cda4fe1 size: 192
+12-20 22:19:25.652   806   880 D SplashScreenView: Branding: view: android.view.View{650c106 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-20 22:19:25.657   388   388 E BpTransactionCompletedListener: Failed to transact (-32)
+12-20 22:19:25.661   806   845 V WindowManagerShell: Transition requested: android.os.BinderProxy@bd633c7 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=13 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=content://media/... typ=text/x-gcode flg=0x10000001 cmp=hu.forma.univerzalslicer/hu.forma.slicer3d.GcodeVizsgaloActivity } baseActivity=ComponentInfo{hu.forma.univerzalslicer/hu.forma.slicer3d.GcodeVizsgaloActivity} topActivity=ComponentInfo{hu.forma.univerzalslicer/hu.forma.slicer3d.GcodeVizsgaloActivity} origActivity=null realActivity=ComponentInfo{hu.forma.univerzalslicer/hu.forma.slicer3d.GcodeVizsgaloActivity} numActivities=1 lastActiveTime=820371 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@e4ddf4} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{bcb091d hu.forma.slicer3d.GcodeVizsgaloActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-20 22:19:25.662   508  1890 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=content://media/... typ=text/x-gcode flg=0x10000001 cmp=hu.forma.univerzalslicer/hu.forma.slicer3d.GcodeVizsgaloActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-20 22:19:25.663   508   532 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10141; state: DISABLED
+12-20 22:19:25.663   508   532 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10141; state: DISABLED
+12-20 22:19:25.663   508   532 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10141; state: DISABLED
+12-20 22:19:25.663   508   532 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10141; state: ENABLED
+12-20 22:19:25.664   508   541 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10141; state: ENABLED
+12-20 22:19:25.667   508  3586 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10141; state: DISABLED
+12-20 22:19:25.667   508  3586 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10141; state: DISABLED
+12-20 22:19:25.674   508  3421 D CoreBackPreview: Window{b435c89 u0 Splash Screen hu.forma.univerzalslicer}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8d974af, mPriority=0, mIsAnimationCallback=false}
+12-20 22:19:25.689   324   324 D Zygote  : Forked child process 3591
+12-20 22:19:25.702   508   541 I ActivityManager: Start proc 3591:hu.forma.univerzalslicer/u0a141 for next-top-activity {hu.forma.univerzalslicer/hu.forma.slicer3d.GcodeVizsgaloActivity}
+12-20 22:19:25.709  3591  3591 I univerzalslicer: Using CollectorTypeCC GC.
+12-20 22:19:25.710  3591  3591 W univerzalslicer: Unexpected CPU variant for x86: x86_64.
+12-20 22:19:25.710  3591  3591 W univerzalslicer: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-20 22:19:25.718  3591  3591 E univerzalslicer: Not starting debugger since process cannot load the jdwp agent.
+12-20 22:19:25.719   508   586 D CompatibilityChangeReporter: Compat change id reported: 265195908; UID 10141; state: ENABLED
+12-20 22:19:25.724   388   388 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-20 22:19:25.727   508   529 V WindowManager: Sent Transition #16 createdAt=12-20 22:19:25.643 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=13 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=content://media/... typ=text/x-gcode flg=0x10000001 cmp=hu.forma.univerzalslicer/hu.forma.slicer3d.GcodeVizsgaloActivity } baseActivity=ComponentInfo{hu.forma.univerzalslicer/hu.forma.slicer3d.GcodeVizsgaloActivity} topActivity=ComponentInfo{hu.forma.univerzalslicer/hu.forma.slicer3d.GcodeVizsgaloActivity} origActivity=null realActivity=ComponentInfo{hu.forma.univerzalslicer/hu.forma.slicer3d.GcodeVizsgaloActivity} numActivities=1 lastActiveTime=820371 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{95b9ca8 Task{19585b7 #13 type=standard A=10141:hu.forma.univerzalslicer}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{7ad13c1 hu.forma.slicer3d.GcodeVizsgaloActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-20 22:19:25.727   508   529 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-20 22:19:25.727   508   529 V WindowManager:     info={id=16 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{95b9ca8 Task{19585b7 #13 type=standard A=10141:hu.forma.univerzalslicer}}} m=OPEN f=NONE leash=Surface(name=Task=13)/@0x3e72b9a sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{2e2a35b Task{65f5d64 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x38b45af sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-20 22:19:25.748   806   845 V WindowManagerShell: onTransitionReady android.os.BinderProxy@bd633c7: {id=16 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@605f351} m=OPEN f=NONE leash=Surface(name=Task=13)/@0x784d6ea sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@25177b6} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x6fddb sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-20 22:19:25.748   806   845 V WindowManagerShell: Playing animation for (#16)android.os.BinderProxy@bd633c7@0
+12-20 22:19:25.751   806   845 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@5161146
+12-20 22:19:25.751   806   845 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@5ccdf07
+12-20 22:19:25.751   806   845 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@a994834
+12-20 22:19:25.751   806   845 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@37bc65d
+12-20 22:19:25.751   806   845 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-20 22:19:25.754   806   845 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@b11fbd2
+12-20 22:19:25.754   806   845 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@7ce64a3
+12-20 22:19:25.756   806   845 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@e9cb3a0
+12-20 22:19:25.757   806   845 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=16 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@605f351} m=OPEN f=NONE leash=Surface(name=Task=13)/@0x784d6ea sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@25177b6} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x6fddb sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-20 22:19:25.758   806   845 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@5336b59, appThread = android.app.IApplicationThread$Stub$Proxy@170031e, debugName = QuickstepLaunchHome }}
+12-20 22:19:25.760   806   845 V WindowManagerShell:  Delegate animation for #16 to null
+12-20 22:19:25.767   806   845 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@4d8a7ff
+12-20 22:19:25.767   806   845 V WindowManagerShell: start default transition animation, info = {id=16 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@605f351} m=OPEN f=NONE leash=Surface(name=Task=13)/@0x784d6ea sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@25177b6} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x6fddb sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-20 22:19:25.767   806   845 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@675ac24 animAttr=0x13 type=OPEN isEntrance=false
+12-20 22:19:25.768   806   845 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@5736690 animAttr=0x12 type=OPEN isEntrance=true
+12-20 22:19:25.769   806   845 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@4d8a7ff
+12-20 22:19:25.779   806   845 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#16)android.os.BinderProxy@bd633c7@0
+12-20 22:19:25.780   508   529 V WindowManager: Finish Transition #16: created at 12-20 22:19:25.643 collect-started=0.13ms request-sent=17.514ms started=33.103ms ready=79.894ms sent=83.095ms finished=136.879ms
+12-20 22:19:25.783  3591  3591 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10141; state: ENABLED
+12-20 22:19:25.783  3591  3591 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10141; state: ENABLED
+12-20 22:19:25.786   806   845 V WindowManagerShell: Track 0 became idle
+12-20 22:19:25.786   806   845 V WindowManagerShell: All active transition animations finished
+12-20 22:19:25.797   508  2900 D CompatibilityChangeReporter: Compat change id reported: 170503758; UID 10141; state: ENABLED
+12-20 22:19:25.804   508   517 I system_server: Background young concurrent copying GC freed 333938(15MB) AllocSpace objects, 122(2440KB) LOS objects, 47% free, 19MB/37MB, paused 797us,56us total 183.730ms
+12-20 22:19:25.805  3591  3591 D nativeloader: Configuring clns-6 for other apk /data/app/~~NAMvIw5_YV5Zt2cD4yLKQA==/hu.forma.univerzalslicer-njoqMklKouW6W-KrCoJLhA==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~NAMvIw5_YV5Zt2cD4yLKQA==/hu.forma.univerzalslicer-njoqMklKouW6W-KrCoJLhA==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/hu.forma.univerzalslicer
+12-20 22:19:25.812  3591  3591 V GraphicsEnvironment: Currently set values for:
+12-20 22:19:25.812  3591  3591 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-20 22:19:25.812  3591  3591 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-20 22:19:25.813  3591  3591 V GraphicsEnvironment: ANGLE GameManagerService for hu.forma.univerzalslicer: false
+12-20 22:19:25.813  3591  3591 V GraphicsEnvironment: hu.forma.univerzalslicer is not listed in per-application setting
+12-20 22:19:25.813  3591  3591 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-20 22:19:25.815   508  1849 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10141. pid: 3591
+12-20 22:19:25.819   508   531 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-20 22:19:25.837  3591  3591 I WebViewFactory: Loading com.android.webview version 113.0.5672.136 (code 567263606)
+12-20 22:19:25.841  3591  3609 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-20 22:19:25.842  3591  3591 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-20 22:19:25.842  3591  3591 D nativeloader: Configuring product-clns-7 for unbundled product apk /product/app/webview/webview.apk. target_sdk_version=34, uses_libraries=, library_path=/product/app/webview/lib/x86_64:/product/app/webview/webview.apk!/lib/x86_64:/product/lib64:/system/product/lib64, permitted_path=/data:/mnt/expand:/product/lib64:/system/product/lib64
+12-20 22:19:25.843  3591  3609 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-20 22:19:25.843  3591  3591 D nativeloader: InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+12-20 22:19:25.887  3591  3609 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-20 22:19:25.889  3591  3591 I cr_WVCFactoryProvider: Loaded version=113.0.5672.136 minSdkVersion=1 isBundle=false multiprocess=true packageId=2
+12-20 22:19:25.903  3591  3614 I cr_VariationsUtils: Failed reading seed file "/data/user/0/hu.forma.univerzalslicer/app_webview/variations_seed_new"
+12-20 22:19:25.904  3591  3614 I cr_VariationsUtils: Failed reading seed file "/data/user/0/hu.forma.univerzalslicer/app_webview/variations_seed"
+12-20 22:19:25.906  3591  3591 I cr_LibraryLoader: Successfully loaded native library
+12-20 22:19:25.907  3591  3591 I cr_CachingUmaRecorder: Flushed 8 samples from 8 histograms.
+12-20 22:19:25.910   508  2900 D CompatibilityChangeReporter: Compat change id reported: 161145287; UID 10141; state: ENABLED
+12-20 22:19:25.913   508  2900 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 99005; state: DISABLED
+12-20 22:19:25.914   508   541 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10141; state: ENABLED
+12-20 22:19:25.920   948   948 D Zygote  : Forked child process 3616
+12-20 22:19:25.921  3591  3591 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 10141; state: ENABLED
+12-20 22:19:25.926  3616  3616 I ocessService0:0: Using CollectorTypeCC GC.
+12-20 22:19:25.928  3616  3616 W ocessService0:0: Unexpected CPU variant for x86: x86_64.
+12-20 22:19:25.928  3616  3616 W ocessService0:0: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-20 22:19:25.931  3616  3616 E ocessService0:0: Not starting debugger since process cannot load the jdwp agent.
+12-20 22:19:25.937   508  2900 I ActivityManager: Start proc 3616:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i5 for  {hu.forma.univerzalslicer/org.chromium.content.app.SandboxedProcessService0:0}
+12-20 22:19:25.939  3616  3616 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 99005; state: ENABLED
+12-20 22:19:25.939  3616  3616 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 99005; state: ENABLED
+12-20 22:19:25.950  3616  3616 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=1 isBundle=false processName=com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-20 22:19:25.951  3591  3626 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-20 22:19:25.951   508  1849 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 99005. pid: 3616
+12-20 22:19:25.954  3616  3616 W SystemServiceRegistry: No service published for: virtualdevice
+12-20 22:19:25.954  3616  3616 I cr_ChildProcessService: Creating new ChildProcessService pid=3616
+12-20 22:19:26.155     0     0 E SELinux : avc:  denied  { find } for pid=3616 uid=99005 name=content_capture scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:content_capture_service:s0 tclass=service_manager permissive=0
+12-20 22:19:25.974  3591  3591 D CompatibilityChangeReporter: Compat change id reported: 214741472; UID 10141; state: ENABLED
+12-20 22:19:25.975  3591  3591 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10141; state: ENABLED
+12-20 22:19:25.986  3591  3591 D AutofillManager: Fill dialog is enabled:false, hints=[]
+12-20 22:19:26.019  3591  3635 W cr_media: BLUETOOTH_CONNECT permission is missing.
+12-20 22:19:26.024  3591  3635 W cr_media: registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-20 22:19:26.038  3591  3591 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10141; state: DISABLED
+12-20 22:19:26.038  3591  3591 W OpenGLRenderer: Unknown dataspace 0
+12-20 22:19:26.050  3616  3639 I cr_LibraryLoader: Successfully loaded native library
+12-20 22:19:26.050  3616  3639 I cr_CachingUmaRecorder: Flushed 2 samples from 2 histograms.
+12-20 22:19:26.057  3616  3639 W SystemServiceRegistry: No service published for: uimode
+12-20 22:19:26.068  3591  3591 D CompatibilityChangeReporter: Compat change id reported: 193247900; UID 10141; state: ENABLED
+12-20 22:19:26.068   508  2900 D CoreBackPreview: Window{45234f1 u0 hu.forma.univerzalslicer/hu.forma.slicer3d.GcodeVizsgaloActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@82e81f3, mPriority=0, mIsAnimationCallback=false}
+12-20 22:19:26.086  3591  3607 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-20 22:19:26.105   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-20 22:19:26.105  3591  3607 I Gralloc4: mapper 4.x is not supported
+12-20 22:19:26.301     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-20 22:19:26.168   806   806 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-20 22:19:26.173  3591  3646 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-20 22:19:26.343   508   529 I ActivityTaskManager: Displayed hu.forma.univerzalslicer/hu.forma.slicer3d.GcodeVizsgaloActivity for user 0: +716ms
+12-20 22:19:26.382   806   876 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@b6be560
+12-20 22:19:26.383   508  1849 W InputManager-JNI: Input channel object 'b435c89 Splash Screen hu.forma.univerzalslicer (client)' was disposed without first being removed with the input manager!
+12-20 22:19:26.384   508  2900 D CoreBackPreview: Window{b435c89 u0 Splash Screen hu.forma.univerzalslicer EXITING}: Setting back callback null
+12-20 22:19:26.399  1055  1100 I ImeTracker: com.android.launcher3:5ced9d96: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-20 22:19:26.400   508  1621 I ImeTracker: com.android.launcher3:5ced9d96: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-20 22:19:26.597     0     0 I logd    : logdr: UID=2000 GID=2000 PID=3664 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-20 22:19:26.452   508  2900 D CompatibilityChangeReporter: Compat change id reported: 214016041; UID 10141; state: ENABLED
+12-20 22:19:26.452   508  2900 I ImeTracker: hu.forma.univerzalslicer:558dfb50: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-20 22:19:26.452   508  2900 I ImeTracker: hu.forma.univerzalslicer:558dfb50: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-20 22:19:26.582   508  1890 D CompatibilityChangeReporter: Compat change id reported: 182734110; UID 10141; state: ENABLED
+12-20 22:19:26.591   323  3675 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-20 22:19:26.597  1430  1475 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/konzol_vizsgalo.gcode. Uid: 10141
+12-20 22:19:26.597   323  3677 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 22:19:26.597   323  3677 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7da67eeb8710
+12-20 22:19:26.597   323  3677 I resolv  : doQuery: rcode=0, ancount=8, return value=177
+12-20 22:19:26.601   323  3676 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 22:19:26.601   323  3676 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7da4deebfb90
+12-20 22:19:26.601   323  3676 I resolv  : doQuery: rcode=0, ancount=8, return value=273
+12-20 22:19:27.501  3591  3607 D EGL_emulation: app_time_stats: avg=235.74ms min=24.43ms max=752.41ms count=5
+12-20 22:19:29.642     0     0 I logd    : logdr: UID=2000 GID=2000 PID=3679 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-20 22:19:29.543  3591  3591 I chromium: [INFO:CONSOLE(9)] "VIZSGALO_EREDMENY {"retegek":180,"szalak":["T0 PETG"],"kep":1,"beallitasok":642,"valtozas":7,"utanaSzalak":["T0 #1E6FD9","T1 #FFFFFF"],"utanaValtas":1,"ido":["2h 23m 7s","2h 34m 35s"],"ms":1684}", source: https://appassets.androidplatform.net/szeletel/vizsgalo.js (9)
+12-20 22:19:29.564  3591  3607 D EGL_emulation: app_time_stats: avg=114.75ms min=4.95ms max=1636.28ms count=17
+12-20 22:19:30.679   508  1933 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-20 22:19:32.668     0     0 I logd    : logdr: UID=2000 GID=2000 PID=3682 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-20 22:19:33.386   806   806 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-20 22:19:33.533  3687  3687 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-20 22:19:33.533  3687  3687 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-20 22:19:33.540   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-20 22:19:33.540  3687  3688 I Gralloc4: mapper 4.x is not supported
+12-20 22:19:33.737     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-20 22:19:33.688  3591  3607 D EGL_emulation: app_time_stats: avg=4123.96ms min=4123.96ms max=4123.96ms count=1
+12-20 22:19:34.753  3591  3607 D EGL_emulation: app_time_stats: avg=34.10ms min=4.47ms max=224.65ms count=20
+12-20 22:19:35.176   806   806 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-20 22:19:36.202  3701  3701 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-20 22:19:36.203  3701  3701 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-20 22:19:36.210   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-20 22:19:36.210  3701  3702 I Gralloc4: mapper 4.x is not supported
+12-20 22:19:36.407     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-20 22:19:36.339  3591  3607 D EGL_emulation: app_time_stats: avg=334.53ms min=7.10ms max=1312.92ms count=4
+12-20 22:19:37.579  3591  3607 D EGL_emulation: app_time_stats: avg=18.69ms min=4.16ms max=351.06ms count=46
+12-20 22:19:38.768  3710  3710 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-20 22:19:38.768  3710  3710 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-20 22:19:38.775   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-20 22:19:38.775  3710  3711 I Gralloc4: mapper 4.x is not supported
+12-20 22:19:38.972     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-20 22:19:38.850   508  2900 D ActivityManager: freezer override set to true
+12-20 22:19:38.851   508  2900 D ActivityManager: sync unfroze 1795 android.process.media for 19
+12-20 22:19:38.855   508  2900 D ActivityManager: sync unfroze 2334 com.android.statementservice for 19
+12-20 22:19:38.858   508  2900 D ActivityManager: sync unfroze 2342 com.android.webview:webview_apk for 19
+12-20 22:19:38.859   508  2900 D ActivityManager: sync unfroze 2297 com.android.rkpdapp for 19
+12-20 22:19:38.859   508  2900 D ActivityManager: sync unfroze 2021 com.android.carrierdefaultapp for 19
+12-20 22:19:38.859   508  2900 D ActivityManager: sync unfroze 1638 com.android.messaging for 19
+12-20 22:19:38.860   508  2900 D ActivityManager: sync unfroze 1557 com.android.imsserviceentitlement for 19
+12-20 22:19:38.860   508  2900 D ActivityManager: sync unfroze 1203 com.android.cellbroadcastreceiver.module for 19
+12-20 22:19:38.860   508  2900 D ActivityManager: sync unfroze 1877 com.android.providers.calendar for 19
+12-20 22:19:38.867   508  2900 D ActivityManager: sync unfroze 1731 com.android.externalstorage for 19
+12-20 22:19:38.867   508  2900 D ActivityManager: sync unfroze 1431 android.process.acore for 19
+12-20 22:19:38.868   508  2900 D ActivityManager: sync unfroze 1671 com.android.documentsui for 19
+12-20 22:19:38.868   508  2900 D ActivityManager: sync unfroze 1020 com.android.settings for 19
+12-20 22:19:38.868   508  2900 D ActivityManager: sync unfroze 818 com.android.permissioncontroller for 19
+12-20 22:19:38.898  1671  1692 W oid.documentsui: Suspending all threads took: 11.312ms
+12-20 22:19:38.904  1671  1671 I ProvidersCache: Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-20 22:19:38.924  3591  3602 I univerzalslicer: Explicit concurrent copying GC freed 37938(1646KB) AllocSpace objects, 5(100KB) LOS objects, 49% free, 2573KB/5147KB, paused 97us,11us total 12.021ms
+12-20 22:19:38.939  1671  1671 I ProvidersCache: Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-20 22:19:38.939  1671  1671 I ProvidersCache: Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-20 22:19:38.948  1671  1671 I ProvidersCache: Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-20 22:19:38.949   508  2900 D ActivityManager: freezer override set to false
+12-20 22:19:38.972  1671  1671 I ProvidersCache: Updating roots due to change on user 0at content://com.android.providers.media.documents/root

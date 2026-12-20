@@ -1,0 +1,1 @@
+Commit: 0b82e60  Futás: 50685905890  Aláírás: IDEIGLENES kulcs – frissítéshez az előző verziót törölni kell  Tanúsítvány SHA-256: 3b3032f3810f3f62…095821d9
